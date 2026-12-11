@@ -51,7 +51,7 @@
     display: flex;
     align-items: center;
     justify-content: space-between;
-    max-width: 1040px;
+    max-width: 1140px;
     margin: 0 auto;
     padding: 14px 24px;
   }
@@ -69,7 +69,8 @@
 
   .nav-links {
     display: flex;
-    gap: 28px;
+    gap: 22px;
+    white-space: nowrap;
     font-size: 0.88rem;
     font-weight: 500;
     color: var(--ink-soft);
@@ -86,7 +87,9 @@
     font-weight: 700;
   }
 
-  @media (max-width: 720px) {
+  @media (min-width: 480px) { .brand, .nav-cta { white-space: nowrap; } }
+
+  @media (max-width: 1140px) {
     .nav-links { display: none; }
   }
 
@@ -364,6 +367,12 @@
   .rep-body p { margin-bottom: 14px; }
 
   /* Contact */
+  .shindan { display: flex; align-items: center; justify-content: space-between; gap: 24px; margin-top: 32px; padding: 28px 32px; background: #eef4ff; border: 1px solid #d6e2ff; border-radius: 14px; }
+  .shindan h3 { font-size: 1.15rem; margin-bottom: 6px; }
+  .shindan p { margin: 0; }
+  .shindan a { flex: none; text-align: center; }
+  @media (max-width: 760px) { .shindan { flex-direction: column; align-items: stretch; padding: 24px; } }
+
   .contact-box {
     border: 1px solid var(--line);
     border-radius: 18px;
@@ -405,6 +414,7 @@
       <a href="#about">会社概要</a>
       <a href="#business">事業内容</a>
       <a href="#service">サービス</a>
+      <a href="tanaoroshi/" target="_blank" rel="noopener">無料AI診断</a>
       <a href="web/">公式サイト制作</a>
       <a href="#rep">代表挨拶</a>
       <a href="#contact">お問い合わせ</a>
@@ -527,6 +537,13 @@
           <li>継続的な運用・改善サポート</li>
         </ul>
       </div>
+    </div>
+    <div class="shindan">
+      <div>
+        <h3>どの仕事をAIに任せられるか、無料で診断できます</h3>
+        <p>「仕事の棚卸しシート」に毎週の仕事と時間を書くと、最初にAIに任せる仕事の候補が出ます。登録は要りません。</p>
+      </div>
+      <a class="btn-primary" href="tanaoroshi/" target="_blank" rel="noopener">簡易診断をしてみる</a>
     </div>
   </div>
 </section>
