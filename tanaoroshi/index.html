@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>仕事の棚卸しシート｜一般社団法人JMSA</title>
+<meta name="description" content="毎週の仕事を書き出して、AIに任せる仕事を1つ決めるシートです。">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700;900&display=swap">
+<style>
+:root{color-scheme:light;--blue:#0b3d91;--ink:#1a2233;--soft:#4a5568;--line:#cfd8e6;--pale:#eef4ff;--green:#0b7a3b}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#fff;color:var(--ink);font:16px/1.75 "Noto Sans JP","Hiragino Sans",sans-serif}
+.w{max-width:960px;margin:0 auto;padding:0 20px}
+header .w{display:flex;align-items:center;gap:20px;padding-top:24px;padding-bottom:24px}
+header img{width:92px;height:92px;flex:none}
+h1{font-size:clamp(27px,5vw,42px);line-height:1.25;font-weight:900;margin:0 0 6px;text-wrap:balance}
+h2{font-size:23px;line-height:1.4;margin:0 0 6px}
+p{margin:0 0 12px}.soft{color:var(--soft)}
+section{padding:34px 0;border-top:1px solid var(--line)}
+label,.lb{font-size:14px;font-weight:700;display:block}
+input,select,textarea{font:inherit;width:100%;min-height:46px;padding:8px 10px;border:1px solid #8c9ab0;border-radius:6px;background:#fff;color:var(--ink)}
+button{font:inherit;font-weight:700;min-height:46px;padding:8px 18px;border-radius:6px;border:1px solid var(--blue);background:#fff;color:var(--blue);cursor:pointer}
+button.main{background:var(--blue);color:#fff;font-size:18px;padding:12px 28px}
+:focus-visible{outline:3px solid #ffbf47;outline-offset:2px}
+.me{display:grid;grid-template-columns:2fr 1fr;gap:16px;margin-top:16px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 22px}
+.chips button{font-weight:400;font-size:15px;min-height:44px;padding:6px 14px;border-color:var(--line);background:var(--pale);color:var(--ink)}
+.row{display:grid;grid-template-columns:minmax(0,1fr) 92px 92px 130px 160px 46px;gap:10px;align-items:end;padding:12px 0;border-bottom:1px solid var(--line)}
+.row .del{padding:0;border-color:var(--line);color:var(--soft)}
+.del .wide{display:none}
+.acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.res{background:var(--pale);border-radius:10px;padding:24px;margin-top:8px}
+.big{font-size:clamp(28px,6vw,46px);font-weight:900;line-height:1.25;color:var(--blue);margin-bottom:8px}
+.bar{margin:14px 0}.bar div:first-child{display:flex;justify-content:space-between;gap:12px}
+.bar span:last-child{white-space:nowrap;font-weight:700}
+.track{height:14px;background:#fff;border-radius:3px;overflow:hidden}.fill{height:100%;background:var(--blue)}
+.mine .fill{background:#94a3b8}
+textarea{min-height:300px;font-size:16px;line-height:1.7}
+.msg{color:var(--green);font-weight:700;min-height:28px;margin-top:8px}
+ol{padding-left:1.4em;margin:0}li{margin:6px 0}
+footer{background:var(--blue);color:#fff;padding:30px 0}footer a{color:#fff;overflow-wrap:anywhere}
+@media(max-width:760px){.me{grid-template-columns:minmax(0,1fr)}.row{grid-template-columns:minmax(0,1fr) minmax(0,1fr);padding:18px 0}.row .n,.row .del{grid-column:1/-1}.del .x{display:none}.del .wide{display:inline}header img{width:72px;height:72px}}
+h3{font-size:18px;margin:28px 0 6px}[hidden]{display:none!important}
+.go{display:block;width:100%;margin-top:8px}
+.j{display:grid;grid-template-columns:150px minmax(0,1fr);gap:4px 16px;padding:12px 0;border-bottom:1px solid var(--line)}
+.j b{grid-column:2}.j span{grid-column:2}.j i{font-style:normal;font-weight:700;grid-row:1/3;color:var(--blue)}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;font:inherit;background:#f6f8fb;border:1px solid var(--line);border-radius:6px;padding:16px;margin:0}
+.cta{background:var(--pale);border:0;border-radius:10px;padding:28px 24px;margin:8px 0 34px}
+.book{display:inline-block;background:var(--blue);color:#fff;font-weight:700;font-size:18px;text-decoration:none;padding:14px 30px;border-radius:6px}
+summary{cursor:pointer;font-weight:700;min-height:44px;padding:8px 0}
+@media(max-width:760px){.j{grid-template-columns:minmax(0,1fr)}.j i,.j b,.j span{grid-column:1;grid-row:auto}.book{display:block;text-align:center;padding:14px}}
+</style></head><body>
+<header><div class="w"><img alt="一般社団法人JMSA" src="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAASABIAAD/4QCARXhpZgAATU0AKgAAAAgABAEaAAUAAAABAAAAPgEbAAUAAAABAAAARgEoAAMAAAABAAIAAIdpAAQAAAABAAAATgAAAAAAAABIAAAAAQAAAEgAAAABAAOgAQADAAAAAQABAACgAgAEAAAAAQAAANygAwAEAAAAAQAAAMQAAAAA/+0AOFBob3Rvc2hvcCAzLjAAOEJJTQQEAAAAAAAAOEJJTQQlAAAAAAAQ1B2M2Y8AsgTpgAmY7PhCfv/AABEIAMQA3AMBIgACEQEDEQH/xAAfAAABBQEBAQEBAQAAAAAAAAAAAQIDBAUGBwgJCgv/xAC1EAACAQMDAgQDBQUEBAAAAX0BAgMABBEFEiExQQYTUWEHInEUMoGRoQgjQrHBFVLR8CQzYnKCCQoWFxgZGiUmJygpKjQ1Njc4OTpDREVGR0hJSlNUVVZXWFlaY2RlZmdoaWpzdHV2d3h5eoOEhYaHiImKkpOUlZaXmJmaoqOkpaanqKmqsrO0tba3uLm6wsPExcbHyMnK0tPU1dbX2Nna4eLj5OXm5+jp6vHy8/T19vf4+fr/xAAfAQADAQEBAQEBAQEBAAAAAAAAAQIDBAUGBwgJCgv/xAC1EQACAQIEBAMEBwUEBAABAncAAQIDEQQFITEGEkFRB2FxEyIygQgUQpGhscEJIzNS8BVictEKFiQ04SXxFxgZGiYnKCkqNTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqCg4SFhoeIiYqSk5SVlpeYmZqio6Slpqeoqaqys7S1tre4ubrCw8TFxsfIycrS09TV1tfY2dri4+Tl5ufo6ery8/T19vf4+fr/2wBDAAICAgICAgMCAgMFAwMDBQYFBQUFBggGBgYGBggKCAgICAgICgoKCgoKCgoMDAwMDAwODg4ODg8PDw8PDw8PDw//2wBDAQICAgQEBAcEBAcQCwkLEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBD/3QAEAA7/2gAMAwEAAhEDEQA/AP38ooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKAP/0P38ooooAKKKKACiiigAooooAKKKKACiiigAooooAK4vx38QPC3w30Zde8W3f2S0eVYUIVnZpGyQAFBPQEn2FdpXw/8Atzahbw+BfD+mmQCefUTKqdykcThm+gLj8693hnKoY3H0sLO9pPW29j5TjjPqmWZTiMdSScoK6vte6Xl3PtLTNT0/WbCDVNKuEurS6QSRSxkMrqwyCCKvV+PXwE/aS1H4QNPoutQS6p4euDuEKMPMt5M/M0e7jDDquRzyOc5/SnwL8c/hh8QrSOfQdcgWd+DbXDCG4U+hjYgn6jI969jifgbG5dVl7jlT6SS0+fZng8D+J+XZzQh76hWtrBuzv5X3Xp8z1yivNvFvxe+HfgfWNM0PxRrUFjdatuMIdvlCIpJd26KpxgE4BPFct8OfjroXxU8T6jo/g7TL250nTVO/VmQJaPICAEQsQzE9Rx0GenNfOQyjFSpOv7N8iV77Le278z7OefYONdYb2q9o3blTu72vstVprd6HuVFFFeaesFFFFABRRRQAUUUUAf/R/fyiiigAooooAKKKKACigkAZNfOPxP8A2n/ht8Nnl04XB1rVo8g2toQ2xvSST7q/TJPtXfl2V4jF1PZYaDlLy/rQ8rOM8weX0XXxtVQj3b/Lq35I+jqgnurW1QyXMyRKOpdgo/WvyP8AGX7Yvxd8WXDWHhdYtChmbZGlsnnXBzwBvcHn/dUVo+GP2aPj58XTHq3xA1e40uxmwc6jLJLOy/7MGfl/4Ftr71+HEsNTVXNMTGku3xP7lv8AJs/L6fjBDG1XQyXCTrtdfhj97vb5pH6Q6t8XfhfoRK6t4p062YdVa5jyPwzmuOm/aZ+BcLlD4vs5CP8AnmWf/wBBBrzLwj+xJ8HfD4WXW0ufEFwOSbiTyos+0cWP1Y19E6D8MPh14YjWPQfDen2e3oyW6b/xcgsfxNfPYqnktPSnKpUff3Yr8eZ/gfX4KrxDW96tClSXa8pv8OVfictp/wAfvhNqjBbDXVmLdNsUv/xFeiaX4n0TWQG02484HvtYD8yBW3HDFEgjiRUUdABgU89K8HEVMO/4UGvWSf8A7aj6bC0sUv41SL9ItfnNnjHxb+Nnh74PNpDa/bS3MWqPIhMBUvEIwDuKMQSDnHFfl9+0R8Wbb4r+OP7X0d7hdHtYUitop+NrY/eMEBIXccd+cVr+K9V0SD4weKbX46x32qbZ5YVkspgrW/z7kaNZMgpsIwueAe5r7V8GfslfBVrH+2tl3rNpq1qjQi5l2+WkoDh18sIQ+Mdc49K/asro5Zw9Cli8TGUqko6SS913s9Nd0nbW3pqfzLnWJzvjCpXwODlCFGE9YSdpx5br3rLZtXsr2fXQ/IuWSqiw3Ny+21ieVxz8iliPyr9BviV+wzrVvPLf/DLUkvLY5YWl42yZf9lZANrfjtr7H+Evw18F/BnwtZ+HoEjS/lCtc3kyBXuJ2HPznjAPCrnge+Sfp838VMvoYeNbDfvJS+ztb100/G58lw94H5pVxc6GO/dQj9r4k+3Lqr/hbqfll8Lf2dfir8T7/Tdbm0pzoQlQyT38rQpLCj/OiE7nIIBGVUgV+0+i6JpHh3TYdI0Oyh0+ytxhIYECIv0Ax+J71qLt2jZjHbHSlr8P4r4wxGazi6iUYx2Sv+Pd+dkf07wRwDhckpyVGTnOVrydunbsvK7CiiivkT7oKKKKACiiigAooooA/9L9/KKKKACiiigAqteXlrp9pNfX0qwW9ujSSSOcKqqMkk9gBVmvgD9s34q3Nmlt8L9GmMf2hBcagynBKHPlxH2bG5h6Y9a93hvIqmZYyGFp6X3fZLd/11PleNOK6OS5dUx9ZX5dEu8nsv8APyueY/Hn9qfWvF0914X8Azvp2hKTG9ymVnuh0OD1SM9scnuccV8m+E/COv8Aj3xJaeF/Ddubq/vXwB2UfxO57Ko5JrClav1I/Yu+G9roXgaTx/eRA6l4gZhE5HKWkbbVA9N7AsfUYr+j84r4XhvK39Vgr7Lu5d2+vf8AA/jXhrC4/jLPF9fqNx1lLtGK6RWyvol97uem/Bf9nPwZ8JLSK+MS6p4hZR5t9KuShPVYVP3F9/vHue1fQ9FFfzDmOZV8XVdfETcpPq/60Xkf3DlGTYXAUI4bCU1CC6L833fm9QooorhPTCiiigD8kP2z9R8PS/FMafpFilvfW0CtfXCkE3Ekqrs3YPBRFA/Gvf8A9hvxtDqXhbWfB+oai81/ZXIngglkLFbVo1X92GPChwcgcAn3r4M+OF79s+LvjG4BJDapdAZOfuOV/pWV8Htd1nQvir4WvdCd1um1G2hKxnBkjlkVXQ+oZSciv6ixvDEcRw7DCc2sYKSb7pX+7p5H8Q5VxlLC8XVceoe7KcotLs3y9OvXzfqfvxUNzbW95A9rdxLNDINrI4DKwPYg8GpqK/l0/t1q+jPE/EHhLxz4Rjk1f4T3i3KRjc2iag5e2kA6i3mPzwt6KSY/YVV+HHx+8I+O9Rl8Laiknh3xTaEpcaXfDy5gy9fLJ4ce47V7tXzd8f8A9nzSPi7pY1bSWGleLtOG+yvoyUZmXkRyMvOPRuq9uOK460Jw96lr5f5dvyPl80wuLw0XXy73rb03s1/df2X2Xwvstz6Ror82vgn+1dr3hLX3+FPx9DW15ZS/ZU1CUYaN1+ULcdiD2kHGOT61+kMUsU8STwOJI5AGVlOQQehBqsLi4Vo3j812OjhzibC5nRdTDvVaSi9JRfZokooorqPoQooooAKKKKAP/9P9/KKKKACiiigAr8Pvjjrk2v8AxZ8VajM2f9PmhXPZID5Sj8AtfuDX4ZfG3SptD+K/izTphgrqM8g91mbzFP4hhX7H4M8n12s3vy6fer/ofzh9JL2jy7DKPw87v68rt+p5PK1fuf8AAsW6/BzwYLXHl/2Vanj1MY3frmvwolav1u/Yv8e2/if4Vr4YlkBv/DUrQMmeTbyEvE305K/8Br67xhwc6mAp1Y7Rlr81a/3/AJnwn0d8dTpZpVoT3nDT1Tvb7tfkfX9FFFfzcf2UFFFeTeKvitZ+GvH2gfDqLTLi+1LXh5iNHtEcUSkh3ckg/KAScCunC4SpWlyUld2b+SV2/uOLH5hRw0FUrysm0vm3ZLTuz1muM+IHjPR/AfhLU/Eus3K28dnBI6ZIDO4U7VQHqzHAArzT4z/tCeD/AIQ2LQTuNQ1uZCYLKIjd7NIf4Fz68nsK/IL4i/E7xh8TNZl1jxVfvcFmJjgDEQwqeionQYHfqe5r73g3w9xGYtV6vuUu/WXp/n+Z+W+IfizhMoUsLh/3ld9E9I+cn38t/Q4bVtSudTvrnU76Qy3F3I80rt1Z5CWYn3JNfov+yH+zteaXqf8Awsnx9p0kFzAkMukxybShWdC3nEddyg4AOMZzX5psHncQxqXeQ7VVRkkngAD1r+hP4bDWl+H3htfEcflaounWouUxjbKIl3AjsQevvX6d4rZzVwmChh6DSVS6feytt5PZn434G8OUMdmFTF4lOTp2ku13fV+a3R21FFFfzWf2GFFFFAHwZ+2t8DIfFnhlvih4etx/bOiR/wCmKg5uLNepPq0XX/dz6CvIv2P/ANpG60i8tPhZ46uzJp1yRHpt1IcmCQ8LA7H+Bv4Ceh46Yx+pNzbwXlvLaXKCWGZWR0bkMrDBB9iK/n/+KHgtvh78S/EHhGLKR6beOID0Pkt+8iIP+4w5r5LPZywlSOKp9dH5n4H4h4erkuZ0c8wOnP7s10k/P1X4q5/QPRXzl+y/8U5Pif8ADS2k1OXzNY0YizvCerlR+7lP++vX3Br6Nr6bC4iNanGrDZn7bleY08Xh4Ymi/dkrr+vIKKKK3O8KKKKAP//U/fyiiigAooooAK/NP9t74cS2eraf8TNOizBfKtnelR92VP8AVOf95fl+oFfpZVHUNN0/VrY2Wp20d3AxVjHKodSVOQcH0IzX0HDGfzy3GQxUFdLRrun0/rqfI8ccJ086y6eBqOzdmn2a2f6PyZ+IfgD9n74n/Ep0k0bS3trJiAbq5BiiA9Rnlvwr9IvgJ+zNZfBm/l8QzazNf6pcwmGVE+S32kg429WwRwT0r6kRIbeIJGqxxoOAAFUAfoK+R/jD+1Povg6WbQPBSpquqxkrJNnMELemR94j0HFfb4zirOOIJvBYWFoPdLt/ek/+AfmmD4L4d4RoxzHMKt5x2b3v2jFdfv8AVH15XMy+NPCMF3JYTazaR3ERw6NMgZT6EZr8d9f+M3xM8QXD3GoeILrL5+WN/LQewC44ryi6u5ppXnmkZ5ZCWZ2JLMT1JNe3gfBao1fE4hJ/3Vf87Hx2Y/ScpcyWCwja7ylbT0V/zP3P8V/EDw34T8H6j41u7pLnT9OTcxgYPuYkKqjGRksQK/HD4lfGvxj8QfGH/CXS3LadNbI8FotsxjaGByTt3rgknPJ71502uavHp8ukJezCynILw728tipyCV6cEZrptJ+FPjjxL4On8b6BYHULC2naCRISGmUqAS/ljnbzjPrX2HDXBOCyVyrYmalKTsm9LJ9Ner1PheMfEzMuJVDD4OlKEIrmlGLbbae90k7LS3Z6nnGoahd39y95fTvczynLSSsXdj6ljkmsSWTNegaF8OPHPijxDbeF9K0e4OoXTFVWSNo1XHJLMwwAB1NfQ3wv/ZC1rxn4j8TaP4j1EabH4YuktHZELefKyiQ7c/wbSOfevrcy4jwODg3WqJWV7LV2vZaLzPj8j4OzLMJpUKLfM7Xeiva71flqeTfsy2Wgal8c/Ctv4kcJbLcGSJWGVe5RS0KH6vg/UV+7NfH3wV/Znk8EePNX+InjJ7W+vp3ZbCGGPCWqbiFYDpu2BQMdOe9fYNfzh4jZ/RzDGxqUHeMYpeV93b77fI/sHwl4XxGVZdOlio2lKTfnbRK+/a6XS4UUUV+fn6mFFFFABX4v/tevbTfH7XDb4JSCzWTH98Qrn8cEV+vHjPxfovgTwzf+KvEEwgsrCMuxJ5Y/wovqzHgCvwa8WeJb7xt4s1bxbqIxcatcyTsOu0MflUeyrgfhXxXGuMjGhGl1bv8AI/FfGfMqawtLB399y5vRJNfi3+Z9Z/sPeIbjTPiXqHh7cfs2sWLsV7eZbMGU/XazCv1ar8jf2N9Pmn+MttcRqdlpZXUjn0DKEH6tX65VvwTVlPBa9G7H0PhS5/2TGMuknb03/O4UUUV9cfpIUUUUAf/V/fyiiigAooooAK5HxP488H+DFRvE2qwWBkBKLI3zNtGThRzXXV+Z/wC1/wCA9S0vxlF41hWWfTtVjVXdiWSGdBt2D+6GUAj3zX1PB+R0Mxx0cLXqcqadrdX2PgPEvivF5LlU8fhKKqOLV73sk+rtq/w3uX/iX8bYviz4usfDHhvxHJ4Y8N+S4uLmYFFkk5PIX5sYAA+przH4j/AO58F+CofH+ka7b65pEzKrSRAj/WNtUjPUZ4PvXzyTgV+jHwE+H2seNP2f9V8LeKWCaZrTyPppOS8Q6iT/AHfNG5R9fWv3jOYR4foUamFqctJSSlFpNyTbu72u3+FkfyPwzVqcY4vFUcfR568oSlCackoNJcseW/Kot6bXuz84be0vdRuBa6fBJczNkhI1Ltgd8CvpL9lrwWPFXjPVdO1bQI762t7Vy1xcof8AQ7gZER2n7xJ6qfTNfcvwI+Bmn/CfSJ21NYL7XLiV992q/wDLHPyIu7kccn3r3az0zTtPeeSwtYrdrlt8pjQKXb1bHU18hxX4qQqwrYTCw0eine3zt+Wvr2P0/wAPvAKrhp4fMMfVtJayp8qfTRNu6v309HfU/Eqf4K/E2/8AiK3gWXS5RqdxPIDKyFYCoY7pt4G0J3/Sv02+Bv7POlfBmSfUodUn1C/vrdYZ1Y7YAdwZiifUYyecV7fr3iDw54YtW1fxFfW+nwxqcyzsqYHcAnk/QV8RfE79u7wdoPnab8PLJtcu1youJMx2wPqP4m/CvgeLPE/EYuhGhUahC2qX2n+dvI+yyrgvh7harLG4utzVLtx5t0uyit35/kfei21ssnnLEgk6bgoz+dPSGKNneNFVpDliAAWIGMk9+K/Fmx/bc+N9rq82oz3VrcwTNn7M8IEaj0UjkV7j4d/4KEyKqp4p8Lbj3e1l/o9fmdPP6Et216n0GA8Y8irO0puHrH/K5+nNFfEGnft6fCK6A+3Wd/Zk9cxh8f8AfNdKv7bnwJZQft12vsbZq6o5lh3tNH09Lj/JZq8cXD77fmfXVFfGt9+3P8ErZSbZ765b0W3K/qTXmfiD/goP4chRk8M+Gri5k7NcSKi/kOamea4eO80c+K8SMjoq8sVF+mv5XP0Wryj4lfGn4f8AwrsHuvE+pItxgmO1iIeeQjsEHT6mvyn8bftnfGPxfHJZ6fcxaDayAgraL+8wf+mjc1813F9f6rdPfancSXdzIctJKxdyfqa8LMOKIwVqKu+7PznPfHGhZ08spuT/AJpaL7t387H0D8bPj94n+NOqKtyDYaFasTbWSnIz/fkP8T4/Adq8bto8mqECcCvr79nr9nXV/iTfw6/4hhez8NQMGZmBVroj+CPP8J7t+VfnNZYjHV+WPvSf9fcflmXYfHZzjrybnUlu+3+SR9OfsYfDq40Pw3f+PNSiMc2t7YbUMMH7NGclvo7/AKKDX23Vazs7XT7SGxsolht7dFjjRRhVVRgAD0AqzX7FlOXRwuHhQj0/F9T+u8jyqGCwsMND7K+99X94UUUV6J6oUUUUAf/W/fyiiigAooooAK86+LXh658U/DfxBodhbJdXdzaSCCOQZBlAyuPRs/dPrXotFb4XESo1Y1Y7xaf3HHmGChiaFTD1Phmmn6NWPxM8K/Cnx34z8QJ4c03SZ4ptxErzRtFHEqnDFmYY47DqTX7QaNpdroek2ejWMYjt7KGOGNR0CxqFH8q0FjjQlkUKT1IGM0+vruMeNa2byhzwUYx2S11e7Pzrw18LsNw3Cr7Ko5zqWu2ktFeyS+euuoUjDIIzjPcUtFfFH6ifBXxv/Y+8Q/EO/m13RfGd1cTsSy2upMZYQfRGXG0fUGvgLxl+zV8aPA5kk1Tw5Nc28ef31n/pCEeuF+b81r98qQgMMMMg142KyOjUfMrpn5VxH4Q5Zj5yrRcoTfVO6+53/Bo/mfuba5s5jb3kLwSrwUkUow/AgGoK/o713wF4L8TxND4g0Ozv0YYImhRv5ivD9a/Y/wDgLrJZv+EeFkzZ5tpXi/RTivHq8N1F8Ekz8uzDwExsX/s1eMl5pxf6n4aUV+wd7+wN8I7hi1pqGpWvsJVcf+PKTWC//BPnwET+78R6io+kR/8AZK5XkOJXRfefPVPBbPIvSEX/ANvI/Jqiv1wtv+Cfvw2Q5utd1KUegMS/+yV3GjfsQfA3S2WS7tLrUWX/AJ73D4P4LgVUeH8Q97L5mtDwSzubtJRj6y/yTPxit0LuEUbmPQDqfoK998Afs/8AxV8fyRnRdCmhtXIzc3QMEQB7/MNx/AGv2U8LfBv4X+CwP+Eb8N2Vo4/5aCJWc/ViCa9KREjULGoVR2AwK6IcJqTvWn8l/mfe5H4FRg1LHV7+UV+r/wAj4p+Ff7GPhDwsYtU8eTf8JBfphhCAUtUI/wBkHL4/2jj2r7Rtra3s7eO1tIlhhiUKiIAqqB0AA4FT0V9Jgsvo4ePLRjY/bcmyDCZfT9lhKaivxfq92FFFFdp7AUUUUAFFFFAH/9f9/KKKKACiiigAooooAKKKKACimu6RI0kjBEQEsScAAdSTWD/wlvhU/wDMZsuf+niP/wCKoA6CiqF7qul6YiSaleQ2iycKZZFjDEehYjNR2OtaPqbtFpt/BdugyywypIQPUhScCgDToqpe39jp0P2jULiO1iyF3yuEXJ6DLEDNVLPXtD1Gb7Np+o211LgnZFMjtgdThTnFAGtRUNxc29pC9xdSrDFGMs7sFVR6kngVxknxO+G8Uhhk8U6Wrg4wbyHOf++qAO5orN0zWdI1qH7Ro99BfRDq8Eqyrz7qSK0qACiqd7qFhpsQuNRuYrWInaHldUXJ7ZYgZqvZa5oupSmDTtQt7qRRuKxSpIwHTOFJOKANSiiigAooooAKKKKACiiigD//0P38ooooAKKKKACiiigAoprukaNJIwVFBJJOAAOpJrz/AP4W38K+v/CY6P8A+B8H/wAXQBo/EQkfD/xORwRpd7/6Iev5mrO7uvMt/wB8/wB5P4j6iv6YfiDJHN8OvEs0LB430q8ZWU5BBgcggjqDX8y1n/rLf/eT+YqWXE/Wj/goxLLF4H8AGN2Qm7uM4JGf3C18m/sWfEKXwb8e9Gtryd/sfiJJNLlBY43zYaEnP/TRVH419Xf8FG/+RG8Af9fdx/6IWvyt0281LQr/AE/X7HdDPazJcW8nQeZA4YEH2YDND3BbH6kf8FHvH0tvbeFPhxZTFDO0mp3IU4+VMxQg49SZD+FeCfsAzzyfH8LJIzD+yL3gkkfeirxH9oH4mzfGv4r6h4usY3NtLDBBaxEcpFBECwx/v72/Gvaf+Cfv/JwI/wCwRe/+hRUdQtoY37YHxr8YeNvi1r3hRdQmtdA8O3L2MFpHIyRu8J2ySuBgMzPnGegwBXefC79hLW/iX8NtM8fjxdBZTazb/aLe3FuZUUHO1ZJA4wePmwvynjnFe5/tI/sO6v458W6l8Q/hlfwR3equZ7uwuiURpiPmeKQA43nkqwxnJyOlfItpaftcfs0RStaW+qaRpcLFpPLC3lh7sQPMjX3JAoA8T8D+P/H3wj8Ww614avbm2uNMuCJY0LmGZYmw8br0ZGAI5Hv1r+kTSdQTVtKs9UiUql5DHMoPUCRQwH61+Tnwq/b6KX0Gm/F7w9aXFpKwVtQsYQkkeTy7wnKsPXaVPselfq3/AG7o6eH/APhJY7lG0pbb7WJ1P7s24TzN4Ppt5+lNCkflN/wUU+Jcl34n0D4YabcFYtKiOoXgRiMzz5SFTjusYZv+Bivk79mr4n3Pwy+M/h3xDdXDDT7iYWV6GYlfs90QjMR/sMVf/gNcP8QvFWo/Fv4oav4oJxP4j1A+QHOAkcjiOBSTwAqbR+FdZ+0X8OtI+GHxPvPDXh64judLa2tZ7eSKQSL88SrJypPPmq/HuKnzHY/ouBBGRRXz3+y58SR8UPgp4e1yeXzdRs4vsF7k5b7RagIWP++u1/8AgVfQlWQFFFFABRRRQAUUUUAf/9H9/KKKKACiiigAooooAr3dut3aTWj/AHZkZD9GGK/mE8V+HNS8J+I9V8LavA1te6ZcS28kbjBBRiAfoRyD3BzX9QdeQfET4C/Cb4qzC78b+Hbe+vFXaLkZin2joPMjKsQPQmk0NM+L9d/bo+F918FLjQtNtb3/AISS50k2K2rRARRzPD5RYy5wUUnIwMnpgV+W/gXwnrHjbxdo3hHQIGub7UbmKFFUZwCw3O3oqjLMewFftYP2Df2ePN8z+y7zbnO37bNj6fezXunw6+B/wt+FJkl8C+H7fTriVdr3GDJOy+hlcs+PbOKLDuj4h/4KRRiHwb4EhBzsvblc/SFRXw7qHgwX37LWiePoI8yaT4mvrGZgOfJuoIXTPsHjx/wKv3L+JXwg+H3xdtLGx+IGljU4dOkeWBTJJHsdxtY/u2XOQO9YVn+z18I7H4fXnwtttCVfDV/cC6mtTLK2ZgVO8OW3g5Reh/maGgTPxR/Zy8FnxNq/jHXZo91t4X8MaxekkZAmktXhi/HLsw+lepf8E/P+S/r/ANgi8/8AQoq/Vzwd+z18I/AWla7ovhXQls7TxLb/AGW/XzZXM0O1l27mYlRh2+6R1qv8Pv2cPg98LfEA8UeB9CGnakIXg83z5pP3cmCww7kc7R2osFz8if2lNc+Mfw2+M/ibRLjxLq9pZXd3LeWG28nWJrS4Yunl4bGEyUIHQjFfW/ww/bu+GmlfCzStD8e22o3WvabZrbTqI1nS6aJdocyO45kAy24cEnrX3p48+GPgL4m6emm+OtEttXhiyYzMgLxk9SjjDL+BFfO1z+wl+ztcTGVNGuYQTnYl7OF+nLGgLn4fajI3iHxHdTaRYmNtUu5Gt7SEbivnyEpEgHXGQoAr9c/2g/Eup/Bb9jzw58Pb2XZr+sWFno7gH5kVYg11g+iqPLz/ALQr6h+Hv7N/wZ+GF6mqeEvDcEOoRjC3Uxa4mX3V5SxX/gOK2fiV8D/hp8XZ7G4+IGlHVG01XW3BmljVBIQWwEZRk7RyR2oSC5+EvwI+B2v/AB58V3XhfQbyLTvsNq13LcTIzoqh1RVwpByxbjnsa9M+O37Ini74GeD4PGera3bavayXcdoyQROjRmVWKsSxIxlcfUiv2O+GnwP+GXwhmv7j4f6MumS6msa3DeZJIXWIkqMyM2ACx6V1HjvwD4U+JXhybwn40sRqOl3Do7xFmT5o23KQyEEEEdjRyhzH5X/8E6/iP/ZPjLXPhlfS4g1yEXtopPH2m2GJAPd4zn/gFfsDXzv4V/ZV+BngnxFYeK/DPh77FqmmyebBMtzOSrYIPBcgggkEEYIr6IoQmFFFFMQUUUUAFFFFAH//0v38ooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKAP/0/38ooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKAP/2Q=="><div>
+<h1>仕事の棚卸しシート</h1>
+<p class="soft" style="margin:0">毎週の仕事を書くと、AIに任せる仕事の簡易診断が出ます。登録は要りません。スマホでも書き込めます。</p></div></div></header>
+<main class="w">
+<section><h2>お仕事について</h2>
+<div class="me"><div><label for="job">お仕事の内容</label><input id="job" placeholder="例：整体サロンとオンライン講座"></div>
+<div><label for="exp">AIを使った経験</label><select id="exp"><option>使ったことがない</option><option>少し触ったことがある</option><option>ときどき仕事で使う</option></select></div>
+</div></section>
+<section><h2>毎週の仕事</h2>
+<p class="soft">時間はだいたいで大丈夫です。お客様の名前や金額は書かず、「予約の返信」のように作業の名前で書いてください。</p>
+<div class="lb">よくある仕事（押すと下の表に入ります）</div><div class="chips" id="chips"></div>
+<div id="rows"></div>
+<div class="acts"><button type="button" id="add">空の行を足す</button><button type="button" id="sample">記入例を見る</button><button type="button" id="clear">書いた内容を消す</button></div><div class="msg" id="m1" role="status"></div>
+<button type="button" class="main go" id="go">診断する</button></section>
+<section id="result" hidden><h2 tabindex="-1" id="rh">簡易診断の結果</h2>
+<div class="res" id="res"></div>
+<h3>仕事ごとの判定</h3><div id="judge"></div>
+<div id="first"><h3 id="fh"></h3>
+<p class="soft">下の文章をChatGPTなどの入力欄に貼り、（　）の中を書きかえて送ってください。</p>
+<pre id="say"></pre><div class="acts"><button type="button" id="copySay">お願いの文章をコピーする</button></div><div class="msg" id="m3" role="status"></div>
+<h3>2週間の試し方</h3><ol>
+<li>1週目は、AIに下書きを2〜3回作らせます。直したところをAIに伝えると、次の下書きに反映されます。</li>
+<li>2週目は、直した文章を見本として渡してから頼みます。1回にかかった時間もはかってください。</li>
+<li>シートに書いた時間と比べて、続けるかどうかを決めましょう。</li></ol></div></section>
+<section class="cta" id="cta" hidden><h2>簡易診断でお伝えできるのは、ここまでです</h2>
+<p id="lack"></p>
+<p>詳しくは無料相談をご活用ください。初回は無料です。30分のZoomで、どの仕事をどの順番で任せるかを一緒に決めます。</p>
+<p><a class="book" id="book" target="_blank" rel="noopener">無料相談の日時を選ぶ</a></p>
+<p class="soft">診断の結果は、自動ではJMSAに届きません。結果をコピーして、予約ページの備考欄に貼っていただくと、当日の説明が短く済みます。</p>
+<button type="button" id="copyRes">診断の結果をコピーする</button><div class="msg" id="m4" role="status"></div></section>
+<section id="more" hidden><details><summary>手元のAIで、もっと詳しく診断したい方へ</summary>
+<p class="soft">書き込んだ内容が入った文章です。ChatGPTなどに貼って送り、AIからの質問に答えると、詳しい診断が返ってきます。</p>
+<textarea id="out" readonly aria-label="AIに診断を頼む文章"></textarea>
+<div class="acts"><button type="button" id="copy">文章をコピーする</button></div><div class="msg" id="m2" role="status"></div></details></section>
+</main>
+<footer><div class="w"><p>メールでのお問い合わせ　<a href="mailto:dream100marketing@gmail.com" target="_blank" rel="noopener">dream100marketing@gmail.com</a></p>
+<p style="margin:0;font-size:14px">一般社団法人JMSA　書いた内容は、お使いの端末の中に保存されます。JMSAには送られません。</p></div></footer>
+<script>{
+const $=s=>document.querySelector(s),KEY="jmsa-tanaoroshi-1";
+const P=["予約・問い合わせの返信","SNSの投稿づくり","お知らせ・メルマガの文章","講座や打ち合わせの資料づくり","議事録・お礼メール","見積書・請求書づくり","領収書の入力・帳簿","商品の説明文","調べもの","日程の調整","チラシ・画像づくり","お客様の記録の整理"];
+const S=[["予約・問い合わせの返信",10,15,2,0],["SNSの投稿づくり",60,4,3,0],["講座や打ち合わせの資料づくり",90,1,3,0],["領収書の入力・帳簿",60,1,2,0],["お客様への施術",60,20,1,1]];
+/* 無料相談の予約URL。差し替えるときはこの1行だけ変える */
+const BOOK="https://timerex.net/s/itaya/13a1db0b";
+/* [仕事を見分ける言葉, 判定(0=任せる 1=下書きだけ), 理由, お願いの文章] 上から順に照らし合わせる */
+const J=[
+[/議事|お礼/,0,"話した内容が元になるので、AIがまとめやすい仕事です。人の名前と日付は見直してください。","次の打ち合わせのメモを、「決まったこと」「やること（誰が・いつまでに）」「次回の予定」に分けてください。メモにないことは書き足さないでください。そのあと、お礼メールの下書きも作ってください。\n\nメモ：（打ち合わせのメモを貼る。お名前はAさんなどに変える）"],
+[/見積|請求/,1,"明細の文章や送付メールは任せられます。金額と税の計算は、自分で確かめる必要があります。","見積書に書く項目と、送るときのメール文の下書きを作ってください。金額は入れず、空欄にしてください。\n\n仕事の内容：（例：ホームページの写真の差し替え）\n相手に伝えたいこと：（納期や条件）"],
+[/領収|帳簿|経理|記帳|経費/,1,"科目の候補を出すところまで任せられます。最後の判断は、自分か税理士さんが行ってください。","次の支出について、勘定科目の候補と理由を表にしてください。迷うものは「税理士に確認」と書いてください。\n\n支出：（例：講座用のマイク、駐車場代。店名やカード番号は書かない）"],
+[/予約|問い合わせ|問合せ|返信|メール対応|LINE/i,1,"似た返事が多いので、AIの下書きが使えます。送る前に、日時と料金を見直してください。","お客様への返信の下書きを、短めと丁寧めの2通り作ってください。分からないことは作らず、（要確認）と書いてください。\n\nお客様からの内容：（名前を消して貼る）\n伝えたいこと：（例：火曜の午後なら空いている）\nいつもの書き方：（過去の返信を1つ貼る）"],
+[/チラシ|画像|バナー|デザイン/,1,"載せる言葉と配置の案は任せられます。仕上げの文字と写真は、自分で確かめてください。","チラシに載せる内容を考えてください。見出しの案を5つと、載せる順番を出してください。\n\n知らせたいこと：（例：1月の体験会）\n見てほしい人：（例：肩こりがつらい40代の方）\n必ず載せること：（日時・場所・申し込み方法）"],
+[/SNS|インスタ|Instagram|投稿|ブログ|YouTube/i,1,"話題出しと下書きは任せられます。過去の投稿を見本に渡すと、自分の言葉に近づきます。","次の出来事から、SNSの投稿の下書きを3つ作ってください。下の見本の言葉づかいに合わせ、書いていない出来事や数字は足さないでください。\n\n最近あったこと：（例：お客様によく聞かれた質問）\n読んでほしい人：（　）\n見本：（過去の投稿を2つ貼る）"],
+[/メルマガ|お知らせ|案内文/,1,"伝えることを箇条書きにすると、AIが文章にまとめます。日時と申し込み先は見直してください。","次の箇条書きを、お客様へのお知らせの文章にしてください。件名の案も3つ出してください。書いていないことは足さないでください。\n\n伝えること：（日時・内容・申し込み方法）\n読む人：（　）"],
+[/資料|講座|スライド|マニュアル/,1,"構成と下書きは任せられます。体験談と事例は、自分の言葉で入れてください。","次のテーマで、資料の構成案を作ってください。ページごとに、見出しと話すことを2〜3行で書いてください。私の体験を入れるとよい場所には（体験談）と書いてください。\n\nテーマ：（　）\n聞く人：（　）\n話す時間：（　）分"],
+[/商品|説明文|出品/,1,"特徴を渡すと、説明文の案を何通りも出せます。大きさや効果の書き方は見直してください。","次の商品の説明文を、短め・ふつう・詳しめの3通り作ってください。書いていない効果や数字は足さないでください。\n\n商品名：（　）\n特徴：（　）\n使ってほしい人：（　）"],
+[/調べ|リサーチ|情報収集/,0,"集めて比べる作業はAIに向いています。数字と制度は、元のページを開いて確かめてください。","次のことを調べて、表にまとめてください。情報の元になったページと日付も付けてください。分からないことは「不明」と書いてください。\n\n調べたいこと：（　）\n知りたい理由：（　）"],
+[/日程|スケジュール/,0,"候補日のやり取りは、予約ページの道具に任せられます。AIには案内文を作らせましょう。","日程調整の案内文を作ってください。候補日を3つ並べ、合わないときの返事のしかたも書いてください。\n\n用件：（　）\n候補日：（　）\nかかる時間：（　）分"],
+[/記録|顧客|カルテ|名簿/,1,"記録の形を決めるところは任せられます。お客様の名前や体調は、AIに入力しないでください。","お客様の記録を残す表の項目を考えてください。あとから探しやすい順に並べ、書き方の例も1行付けてください。\n\n仕事の内容：（　）\n残しておきたいこと：（　）"]
+];
+const V=["AIに任せる","下書きだけ任せる"];
+const find=r=>J.find(j=>j[0].test(r.n.normalize("NFKC")));
+const H=["楽","ふつう","しんどい"],O=["任せてもいい","自分がやりたい"];
+let rows=[],undo=null;
+const blank=(n="")=>({n,m:"",t:"",h:2,o:0});
+const num=v=>{const x=parseFloat(String(v).normalize("NFKC"));return x>0&&isFinite(x)?x:0};
+const wk=r=>num(r.m)*num(r.t);
+const tm=m=>{m=Math.round(m);const h=Math.floor(m/60),x=m%60;return h?h+"時間"+(x?x+"分":""):x+"分"};
+const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
+function field(r,k,text,opts,i){
+  const d=el("div",k),l=el("label",null,text);let e;
+  if(opts){e=el("select");opts.forEach((x,j)=>{const o=el("option",null,x);o.value=k==="h"?j+1:j;e.append(o)});e.value=r[k]}
+  else{e=el("input");e.value=r[k];if(k==="n")e.placeholder="例：予約の返信";else e.inputMode="decimal"}
+  e.id=k+i;l.htmlFor=e.id;
+  e.addEventListener("input",()=>{r[k]=opts?+e.value:e.value;update()});
+  d.append(l,e);return d}
+function draw(){
+  const b=$("#rows");b.textContent="";
+  rows.forEach((r,i)=>{
+    const d=el("div","row"),x=el("button","del");
+    d.append(field(r,"n","仕事の名前",null,i),field(r,"m","1回 何分",null,i),field(r,"t","週に何回",null,i),field(r,"h","しんどさ",H,i),field(r,"o","任せたいか",O,i));
+    x.type="button";x.setAttribute("aria-label",(r.n||"空の行")+"を消す");x.append(el("span","x","×"),el("span","wide","この行を消す"));
+    x.onclick=()=>{rows.splice(i,1);if(!rows.length)rows=[blank()];draw()};
+    d.append(x);b.append(d)});
+  update()}
+let shown=false,top1=null;
+function calc(){
+  const f=rows.filter(r=>r.n.trim()&&wk(r)),s=(a,b)=>wk(b)*b.h-wk(a)*a.h;
+  return{f,c:f.filter(r=>!r.o).sort(s),mine:f.filter(r=>r.o)}}
+function update(){
+  const{f,c,mine}=calc(),R=$("#res"),G=$("#judge"),on=shown&&f.length>0;
+  ["result","cta","more"].forEach(i=>$("#"+i).hidden=!on);
+  R.textContent="";G.textContent="";
+  top1=c.find(find)||null;
+  if(on){
+    if(top1)R.append(el("div",null,"最初に試す仕事"),el("div","big",top1.n));
+    else R.append(el("p",null,c.length?"書いていただいた仕事の名前だけでは、最初の1つを選べませんでした。":"「任せてもいい」を選んだ仕事がないため、最初の1つは選んでいません。"));
+    R.append(el("p",null,"書き出した仕事の合計は、週に"+tm(f.reduce((a,r)=>a+wk(r),0))+"です。青い仕事は、時間としんどさの大きい順に並べました。"));
+    const mx=Math.max(...f.map(wk));
+    [...c,...mine].forEach(r=>{
+      const d=el("div","bar"+(r.o?" mine":"")),t=el("div"),k=el("div","track"),g=el("div","fill");
+      t.append(el("span",null,r.n+(r.o?"（自分がやる）":"・"+H[r.h-1])),el("span",null,"週"+tm(wk(r))));
+      g.style.width=wk(r)/mx*100+"%";k.append(g);d.append(t,k);R.append(d);
+      const q=el("div","j"),v=verdict(r);q.append(el("i",null,v[0]),el("b",null,r.n),el("span",null,v[1]));G.append(q)});
+    $("#first").hidden=!top1;
+    if(top1){$("#fh").textContent="「"+top1.n+"」をAIに頼む文章";$("#say").textContent=find(top1)[3]}
+    const un=c.filter(r=>!find(r)).map(r=>"「"+r.n+"」");
+    $("#lack").textContent="仕事の名前と時間だけでは情報が少ないので、細かい任せ方までは判定できません。"+(un.length?un.join("")+"は、中身を伺ってから判定します。":"")+"使っている道具や、今のやり方が分かると、任せ方まで決められます。"}
+  $("#out").value=ask(rows.filter(r=>r.n.trim()));
+  try{localStorage.setItem(KEY,JSON.stringify({rows,job:$("#job").value,exp:$("#exp").value}))}catch(e){}}
+function verdict(r){
+  if(r.o)return["自分でやる","「自分がやりたい」を選んだので、任せる候補から外しました。"];
+  const j=find(r);return j?[V[j[1]],j[2]]:["情報が足りません","仕事の名前だけでは判定できません。無料相談で中身を伺います。"]}
+function report(){
+  const{f,c,mine}=calc();
+  return"【仕事の棚卸しシートの結果】\n仕事："+($("#job").value.trim()||"（未記入）")+"\nAIの経験："+$("#exp").value+"\n最初に試す仕事："+(top1?top1.n:"未定")+"\n合計：週"+tm(f.reduce((a,r)=>a+wk(r),0))+"\n"+[...c,...mine].map(r=>"・"+r.n+"／週"+tm(wk(r))+"／"+H[r.h-1]+"／"+verdict(r)[0]).join("\n")}
+function ask(a){
+  const list=a.length?a.map((r,i)=>(i+1)+". "+r.n.trim()+"／"+(wk(r)?"1回"+num(r.m)+"分×週"+num(r.t)+"回＝週"+tm(wk(r)):"時間は未記入")+"／"+H[r.h-1]+"／"+O[r.o]).join("\n"):"（まだ書いていません）";
+  return `私の仕事の中から、AIに任せる仕事を1つ決める相談に乗ってください。
+
+■ 私について
+仕事：${$("#job").value.trim()||"（未記入）"}
+AIの経験：${$("#exp").value}
+
+■ 毎週の仕事（名前／時間／しんどさ／任せたいか）
+${list}
+
+■ 進め方
+最初に、判断に必要なことを3つまで質問してください。私が答えたら、次の順で診断してください。
+
+1. 仕事ごとの判定を表にする。「AIに任せる」「下書きだけ任せる」「自分でやる」のどれかと、その理由を1行で
+2. 最初に試す仕事を1つだけ選び、選んだ理由を書く
+3. その仕事を頼むときに、そのまま貼って使えるお願いの文章を書く。私が書きかえる所は（　）にする
+4. 2週間の試し方を、1日15分以内でできる量で書く
+5. 人がやったほうがいい仕事と、AIに入力しないほうがいい情報を書く
+
+■ 守ってほしいこと
+・専門用語は使わない。使うときは、すぐ後ろに意味を書く
+・「自分がやりたい」と書いた仕事は、無理に勧めない
+・無料でできる方法を先に書く。お金がかかる方法は、有料だと書く
+・減る時間がはっきり分からないときは、数字を作らず「試してみないと分からない」と書く`}
+P.forEach(n=>{const b=el("button",null,n);b.type="button";b.onclick=()=>{
+  const e=rows.find(r=>!r.n.trim());if(e)e.n=n;else rows.push(blank(n));
+  draw();$("#m1").textContent="「"+n+"」を入れました。時間と回数を書いてください。"};$("#chips").append(b)});
+function swap(r,j,t){
+  shown=false;
+  const had=rows.some(x=>x.n||x.m||x.t)||$("#job").value;
+  if(had)undo=JSON.stringify([rows,$("#job").value]);
+  rows=r;$("#job").value=j;draw();
+  const m=$("#m1");m.textContent=t+" ";
+  if(had){const b=el("button",null,"元に戻す");b.type="button";b.onclick=()=>{const u=JSON.parse(undo);rows=u[0];$("#job").value=u[1];draw();m.textContent="元に戻しました。"};m.append(b)}}
+$("#add").onclick=()=>{rows.push(blank());draw();$("#n"+(rows.length-1)).focus()};
+$("#sample").onclick=()=>swap(S.map(a=>({n:a[0],m:a[1],t:a[2],h:a[3],o:a[4]})),"整体サロンとオンライン講座","記入例を入れました。数字は見本です。");
+$("#clear").onclick=()=>swap([blank(),blank(),blank()],"","消しました。");
+["job","exp"].forEach(i=>$("#"+i).addEventListener("input",update));
+async function copy(text,m,ok){
+  let y=false;
+  try{await navigator.clipboard.writeText(text);y=true}
+  catch(e){const a=el("textarea");a.value=text;a.style.cssText="position:fixed;top:0;opacity:0";document.body.append(a);a.select();try{y=document.execCommand("copy")}catch(e2){}a.remove()}
+  m.textContent=y?ok:"コピーできませんでした。文章を長押しして選び、コピーしてください。"}
+$("#copy").onclick=()=>copy($("#out").value,$("#m2"),"コピーしました。AIの入力欄に貼って送ってください。");
+$("#copySay").onclick=()=>copy($("#say").textContent,$("#m3"),"コピーしました。（　）の中を書きかえて送ってください。");
+$("#copyRes").onclick=()=>copy(report(),$("#m4"),"コピーしました。予約ページの備考欄に貼ってください。");
+$("#book").href=BOOK;
+$("#go").onclick=()=>{
+  if(!calc().f.length){$("#m1").textContent="仕事の名前・1回の分数・週の回数を、1行以上書いてください。";return}
+  $("#m1").textContent="";["m2","m3","m4"].forEach(i=>$("#"+i).textContent="");
+  shown=true;update();$("#result").scrollIntoView();$("#rh").focus({preventScroll:true})};
+try{const d=JSON.parse(localStorage.getItem(KEY));
+  if(d&&Array.isArray(d.rows)&&d.rows.length){rows=d.rows;$("#job").value=d.job||"";if(d.exp)$("#exp").value=d.exp;}}catch(e){}
+if(!rows.length)rows=[blank(),blank(),blank()];
+draw();
+}</script></body></html>
