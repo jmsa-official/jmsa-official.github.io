@@ -1,605 +1,190 @@
 <!DOCTYPE html>
 <html lang="ja">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>一般社団法人JMSA | AI経営コンサルティング</title>
-<meta name="description" content="一般社団法人JMSAは、中小企業・個人事業主向けにAI導入・活用による業務効率化を支援する経営コンサルティング法人です。">
-<style>
-  @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500;700;900&display=swap');
-
-  :root {
-    --blue: #0d6efd;
-    --blue-dark: #0b3d91;
-    --green: #1fa855;
-    --ink: #1a2233;
-    --ink-soft: #4a5568;
-    --line: #e4e8ef;
-    --bg: #ffffff;
-    --bg-soft: #f6f8fb;
-  }
-
-  * { box-sizing: border-box; margin: 0; padding: 0; }
-
-  html { scroll-behavior: smooth; }
-
-  body {
-    font-family: 'Noto Sans JP', -apple-system, sans-serif;
-    color: var(--ink);
-    background: var(--bg);
-    line-height: 1.8;
-    -webkit-font-smoothing: antialiased;
-  }
-
-  a { color: inherit; text-decoration: none; }
-
-  img { max-width: 100%; display: block; }
-
-  .wrap { max-width: 1040px; margin: 0 auto; padding: 0 24px; }
-
-  /* Header */
-  header {
-    position: sticky;
-    top: 0;
-    z-index: 100;
-    background: rgba(255,255,255,0.92);
-    backdrop-filter: blur(8px);
-    border-bottom: 1px solid var(--line);
-  }
-
-  .nav {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    max-width: 1140px;
-    margin: 0 auto;
-    padding: 14px 24px;
-  }
-
-  .brand {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    font-weight: 700;
-    font-size: 1.05rem;
-    letter-spacing: 0.02em;
-  }
-
-  .brand img { height: 34px; width: auto; }
-
-  .nav-links {
-    display: flex;
-    gap: 22px;
-    white-space: nowrap;
-    font-size: 0.88rem;
-    font-weight: 500;
-    color: var(--ink-soft);
-  }
-
-  .nav-links a:hover { color: var(--blue); }
-
-  .nav-cta {
-    background: linear-gradient(135deg, var(--blue), var(--green));
-    color: #fff !important;
-    padding: 9px 22px;
-    border-radius: 100px;
-    font-size: 0.85rem;
-    font-weight: 700;
-  }
-
-  @media (min-width: 480px) { .brand, .nav-cta { white-space: nowrap; } }
-
-  @media (max-width: 1140px) {
-    .nav-links { display: none; }
-  }
-
-  /* Hero */
-  .hero {
-    background:
-      radial-gradient(ellipse 900px 500px at 15% -10%, #0d6efd14 0%, transparent 60%),
-      radial-gradient(ellipse 700px 400px at 100% 10%, #1fa85518 0%, transparent 60%),
-      var(--bg-soft);
-    padding: 96px 24px 88px;
-    border-bottom: 1px solid var(--line);
-  }
-
-  .hero-inner {
-    max-width: 1040px;
-    margin: 0 auto;
-  }
-
-  .eyebrow {
-    display: inline-block;
-    font-size: 0.75rem;
-    font-weight: 700;
-    letter-spacing: 0.14em;
-    color: var(--blue-dark);
-    background: #0d6efd12;
-    border: 1px solid #0d6efd33;
-    padding: 6px 16px;
-    border-radius: 100px;
-    margin-bottom: 26px;
-  }
-
-  .hero h1 {
-    font-size: clamp(1.9rem, 4.4vw, 3.1rem);
-    font-weight: 900;
-    line-height: 1.4;
-    letter-spacing: 0.01em;
-    margin-bottom: 22px;
-    max-width: 780px;
-  }
-
-  .hero h1 em {
-    font-style: normal;
-    background: linear-gradient(135deg, var(--blue), var(--green));
-    -webkit-background-clip: text;
-    background-clip: text;
-    -webkit-text-fill-color: transparent;
-  }
-
-  .hero p {
-    font-size: 1.02rem;
-    color: var(--ink-soft);
-    max-width: 620px;
-    margin-bottom: 36px;
-  }
-
-  .hero-actions { display: flex; gap: 14px; flex-wrap: wrap; }
-
-  .btn-primary {
-    background: linear-gradient(135deg, var(--blue), var(--blue-dark));
-    color: #fff;
-    padding: 14px 32px;
-    border-radius: 100px;
-    font-weight: 700;
-    font-size: 0.92rem;
-    box-shadow: 0 10px 28px #0d6efd33;
-  }
-
-  .btn-secondary {
-    background: #fff;
-    color: var(--ink);
-    padding: 14px 32px;
-    border-radius: 100px;
-    font-weight: 700;
-    font-size: 0.92rem;
-    border: 1px solid var(--line);
-  }
-
-  /* Sections */
-  section { padding: 88px 0; }
-  section.tight { padding: 72px 0; }
-
-  .section-head { max-width: 640px; margin-bottom: 48px; }
-
-  .kicker {
-    font-size: 0.75rem;
-    font-weight: 700;
-    letter-spacing: 0.14em;
-    color: var(--blue);
-    margin-bottom: 12px;
-    text-transform: uppercase;
-  }
-
-  .section-head h2 {
-    font-size: clamp(1.5rem, 3vw, 2rem);
-    font-weight: 800;
-    letter-spacing: 0.01em;
-  }
-
-  .section-head p {
-    color: var(--ink-soft);
-    margin-top: 14px;
-    font-size: 0.96rem;
-  }
-
-  .bg-soft { background: var(--bg-soft); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
-
-  /* Overview table */
-  .overview-table {
-    width: 100%;
-    border-collapse: collapse;
-    font-size: 0.94rem;
-  }
-
-  .overview-table tr { border-bottom: 1px solid var(--line); }
-  .overview-table tr:last-child { border-bottom: none; }
-
-  .overview-table th {
-    text-align: left;
-    padding: 18px 24px;
-    width: 180px;
-    color: var(--ink-soft);
-    font-weight: 700;
-    background: var(--bg-soft);
-    vertical-align: top;
-  }
-
-  .overview-table td {
-    padding: 18px 24px;
-    vertical-align: top;
-  }
-
-  .overview-box {
-    border: 1px solid var(--line);
-    border-radius: 14px;
-    overflow: hidden;
-  }
-
-  @media (max-width: 640px) {
-    .overview-table th { width: 120px; padding: 14px 14px; font-size: 0.82rem; }
-    .overview-table td { padding: 14px 14px; font-size: 0.88rem; }
-  }
-
-  /* Services grid */
-  .service-grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 22px;
-  }
-
-  @media (max-width: 820px) {
-    .service-grid { grid-template-columns: 1fr; }
-  }
-
-  .service-card {
-    border: 1px solid var(--line);
-    border-radius: 16px;
-    padding: 30px 26px;
-    background: #fff;
-  }
-
-  .service-step {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    width: 34px;
-    height: 34px;
-    border-radius: 10px;
-    background: linear-gradient(135deg, var(--blue), var(--green));
-    color: #fff;
-    font-weight: 800;
-    font-size: 0.9rem;
-    margin-bottom: 18px;
-  }
-
-  .service-card h3 {
-    font-size: 1.08rem;
-    font-weight: 800;
-    margin-bottom: 12px;
-  }
-
-  .service-card p {
-    color: var(--ink-soft);
-    font-size: 0.9rem;
-  }
-
-  .service-card ul {
-    margin-top: 14px;
-    padding-left: 18px;
-    color: var(--ink-soft);
-    font-size: 0.87rem;
-  }
-
-  .service-card li { margin-bottom: 6px; }
-
-  /* Business detail */
-  .biz-detail {
-    border: 1px solid var(--line);
-    border-radius: 16px;
-    padding: 28px;
-    background: #fff;
-    margin-bottom: 20px;
-  }
-
-  .biz-detail img {
-    width: 100%;
-    border-radius: 10px;
-    margin-bottom: 22px;
-  }
-
-  .biz-photos {
-    display: grid;
-    grid-template-columns: 1fr 1.6fr;
-    gap: 10px;
-    margin-bottom: 22px;
-  }
-
-  .biz-photos img {
-    margin-bottom: 0;
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    border-radius: 10px;
-  }
-
-  @media (max-width: 560px) {
-    .biz-photos { grid-template-columns: 1fr; }
-  }
-
-  .biz-detail h3 {
-    font-size: 1.1rem;
-    font-weight: 800;
-    margin-bottom: 12px;
-  }
-
-  .biz-detail p {
-    font-size: 0.9rem;
-    color: var(--ink-soft);
-  }
-
-  .biz-note {
-    font-size: 0.9rem;
-    color: var(--ink-soft);
-    margin-top: 8px;
-  }
-
-  .biz-note a {
-    color: var(--blue-dark);
-    font-weight: 700;
-    text-decoration: underline;
-  }
-
-  /* Representative */
-  .rep {
-    display: grid;
-    grid-template-columns: 220px 1fr;
-    gap: 40px;
-    align-items: start;
-  }
-
-  @media (max-width: 680px) {
-    .rep { grid-template-columns: 1fr; }
-  }
-
-  .rep img {
-    width: 200px;
-    height: 200px;
-    object-fit: cover;
-    border-radius: 16px;
-    border: 1px solid var(--line);
-  }
-
-  .rep-name { font-size: 1.3rem; font-weight: 800; margin-bottom: 4px; }
-  .rep-title { color: var(--blue-dark); font-size: 0.88rem; font-weight: 700; margin-bottom: 20px; }
-  .rep-body { color: var(--ink-soft); font-size: 0.94rem; }
-  .rep-body p { margin-bottom: 14px; }
-
-  /* Contact */
-  .shindan { display: flex; align-items: center; justify-content: space-between; gap: 24px; margin-top: 32px; padding: 28px 32px; background: #eef4ff; border: 1px solid #d6e2ff; border-radius: 14px; }
-  .shindan h3 { font-size: 1.15rem; margin-bottom: 6px; }
-  .shindan p { margin: 0; }
-  .shindan a { flex: none; text-align: center; }
-  @media (max-width: 760px) { .shindan { flex-direction: column; align-items: stretch; padding: 24px; } }
-
-  .contact-box {
-    border: 1px solid var(--line);
-    border-radius: 18px;
-    padding: 44px;
-    background: var(--bg-soft);
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 32px;
-  }
-
-  @media (max-width: 680px) {
-    .contact-box { grid-template-columns: 1fr; padding: 28px; }
-  }
-
-  .contact-item { margin-bottom: 20px; }
-  .contact-item:last-child { margin-bottom: 0; }
-  .contact-label { font-size: 0.75rem; font-weight: 700; color: var(--ink-soft); letter-spacing: 0.06em; margin-bottom: 6px; }
-  .contact-value { font-size: 1.04rem; font-weight: 700; }
-  .contact-value a { color: var(--blue-dark); }
-
-  footer {
-    padding: 40px 24px;
-    text-align: center;
-    color: var(--ink-soft);
-    font-size: 0.8rem;
-    border-top: 1px solid var(--line);
-  }
-</style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>一般社団法人JMSA｜中小企業・個人事業主のAI導入支援（全国オンライン）</title>
+<meta name="description" content="一般社団法人JMSAのAI導入支援。中小企業・個人事業主の細かい仕事をAIに任せる仕組みを、全国オンラインで一緒に作ります。30分の無料相談で、AIに任せる「最初の1つ」を見つけます。">
+<link rel="canonical" href="https://jmsa-official.github.io/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="一般社団法人JMSA">
+<meta property="og:title" content="一般社団法人JMSA｜中小企業・個人事業主のAI導入支援（全国オンライン）">
+<meta property="og:description" content="一般社団法人JMSAのAI導入支援。中小企業・個人事業主の細かい仕事をAIに任せる仕組みを、全国オンラインで一緒に作ります。30分の無料相談で、AIに任せる「最初の1つ」を見つけます。">
+<meta property="og:url" content="https://jmsa-official.github.io/">
+<meta property="og:image" content="https://jmsa-official.github.io/assets/site/ogp.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/site/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&family=Shippori+Mincho+B1:wght@600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site/style.css?v=b1b3d873">
 </head>
 <body>
+<header><div class="wrap header-in">
+<a class="logo" href="./" aria-label="JMSA トップへ"><span class="logo-mark">JMSA</span><span><b>一般社団法人JMSA</b><small>AI導入・業務効率化支援</small></span></a>
+<nav id="main-nav" aria-label="メインメニュー">
+<a href="./" data-nav="home" aria-current="page">ホーム</a><a href="service/" data-nav="service">サービス</a><a href="portfolio/" data-nav="portfolio">ポートフォリオ</a><a href="pricing/" data-nav="pricing">料金体系</a><a href="column/" data-nav="column">コラム</a>
+<details class="nav-drop" id="nav-drop"><summary id="nav-drop-summary">開示情報<span class="caret" aria-hidden="true">▼</span></summary>
+<div class="drop-panel">
+<a href="company/" data-nav="company">事業者情報</a>
+<a href="privacy/" data-nav="privacy">プライバシーポリシー</a>
+<a href="security/" data-nav="security">情報セキュリティ基本方針</a>
+</div></details>
+</nav><a class="header-cta" href="#contact">無料相談</a><button class="menu-btn" id="menu-btn" type="button" aria-label="メニューを開く" aria-expanded="false" aria-controls="main-nav"><span></span><span></span><span></span></button></div></header>
 
-<header>
-  <div class="nav">
-    <a class="brand" href="#top">
-      <img src="assets/logo.jpg" alt="JMSA logo">
-      一般社団法人JMSA
-    </a>
-    <nav class="nav-links">
-      <a href="#about">会社概要</a>
-      <a href="#business">事業内容</a>
-      <a href="#service">サービス</a>
-      <a href="tanaoroshi/" target="_blank" rel="noopener">無料AI診断</a>
-      <a href="web/">公式サイト制作</a>
-      <a href="#rep">代表挨拶</a>
-      <a href="#contact">お問い合わせ</a>
-    </nav>
-    <a class="nav-cta" href="#contact">無料相談を申し込む</a>
-  </div>
-</header>
-
-<div id="top" class="hero">
-  <div class="hero-inner">
-    <span class="eyebrow">AI CONSULTING FIRM</span>
-    <h1>中小企業・個人事業主のための<br><em>AI経営コンサルティング</em></h1>
-    <p>一般社団法人JMSAは、AIの導入・活用によって経営者の時間を生み出し、事業の成長に集中できる環境づくりを支援するコンサルティング法人です。</p>
-    <div class="hero-actions">
-      <a class="btn-primary" href="#contact">無料相談を申し込む</a>
-      <a class="btn-secondary" href="#business">事業内容を見る</a>
-    </div>
-  </div>
+<main id="top"><div class="page active" id="page-home">
+<div class="hero"><div class="wrap hero-in">
+<div>
+<span class="badge"><i></i>全国オンライン対応 ｜ 中小企業・個人事業主向け AI導入支援</span>
+<h1 class="serif">時間と経費はAIへ。<br><span class="accent">利益はあなたの元へ。</span></h1>
+<p class="lead">返信、下書き、集計、資料づくり——社長が抱えている細かい仕事をAIに任せれば、判断とお客さまに時間を使えるようになり、外注や残業にかかっていた経費も抑えていけます。その仕組みづくりを、全国オンラインでお手伝いします。</p>
+<p class="sub">まずは30分の無料相談で、AIに任せる「最初の1つ」を一緒に見つけます。無理な勧誘はしません。</p>
+<div class="cta-row"><a class="btn btn-blue" href="#contact">無料相談を申し込む</a><a class="btn btn-line" href="https://lin.ee/5nRz021" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3C6.5 3 2 6.6 2 11.1c0 4 3.5 7.3 8.2 7.9.3.1.8.2.9.5.1.3.1.7 0 1l-.2 1.1c0 .3-.2 1.2 1 .7 1.3-.6 6.9-4.1 9.4-7C22.6 13.7 22 12.4 22 11.1 22 6.6 17.5 3 12 3z" fill="currentColor"/></svg>LINEで連絡する</a><a class="btn btn-ghost" href="#steps">進め方を見る</a></div>
+<p class="cta-note">オンラインで全国対応 ／ IT用語はできるだけ使わずに説明します</p>
+<div class="hero-person"><img src="assets/site/39a26a4d37.webp" alt="一般社団法人JMSA代表理事 板谷佳朗" width="639" height="639"><p><b>代表理事　板谷 佳朗</b><br>ご相談から導入まで、代表が直接お話を伺います。</p></div>
+</div>
+<div class="hero-img"><img src="assets/site/dabbd22cd7.webp" alt="テーブルを挟んで相談を受ける年配の経営者と、説明する担当者" width="1600" height="900"></div>
+</div>
+<div class="ticker" aria-hidden="true"><div class="ticker-track" id="ticker"></div></div>
 </div>
 
-<section id="about">
-  <div class="wrap">
-    <div class="section-head">
-      <div class="kicker">Company</div>
-      <h2>会社概要</h2>
-    </div>
-    <div class="overview-box">
-      <table class="overview-table">
-        <tr>
-          <th>法人名</th>
-          <td>一般社団法人JMSA</td>
-        </tr>
-        <tr>
-          <th>代表者</th>
-          <td>代表理事　板谷 佳朗</td>
-        </tr>
-        <tr>
-          <th>設立</th>
-          <td>2013年4月2日（平成25年4月2日）</td>
-        </tr>
-        <tr>
-          <th>事業内容</th>
-          <td>マーケティング・セミナーコンテンツのプロデュース事業／AI導入・活用に関する経営コンサルティング事業／業務効率化支援事業／人材育成・研修事業</td>
-        </tr>
-        <tr>
-          <th>所在地</th>
-          <td>〒115-0045 東京都北区赤羽1-7-9 赤羽第一葉山ビル4F</td>
-        </tr>
-        <tr>
-          <th>連絡先</th>
-          <td>メール：dream100marketing@gmail.com<br>メール：dreamshift2010@gmail.com</td>
-        </tr>
-      </table>
-    </div>
-  </div>
-</section>
+<section id="pain"><div class="wrap">
+<p class="kicker">YOUR EVERYDAY</p>
+<h2 class="title serif">こんな毎日に、<br>心当たりはありませんか。</h2>
+<p class="section-lead">忙しいのは、仕事が多いからだけではありません。経営者の判断に使うはずの時間が、細かい作業に少しずつ奪われています。</p>
+<figure class="section-photo"><img src="assets/site/108d8aed88.webp" alt="電話と書類に追われ、頭を抱える年配の経営者と、書類を持って待つスタッフ" width="1600" height="900" loading="lazy"></figure>
+<div class="cards3">
+<article class="card"><span class="num">01</span><h3>昼は現場、返信は夜になってから</h3><p>お客さま対応と電話で一日が終わり、メールや見積りの返信は閉店後。考える時間はいつも後回しで、休みの日も頭が休まりません。</p></article>
+<article class="card"><span class="num">02</span><h3>「自分しか分からない」仕事が増えていく</h3><p>段取りも、お客さまごとの事情も、頭の中にしかない。任せたくても任せられず、自分が止まると会社も止まってしまいます。</p></article>
+<article class="card"><span class="num">03</span><h3>AIが便利なのは分かる。でも、うちの何に？</h3><p>ニュースやセミナーで話題にはなるけれど、自社の仕事のどこに、どう使えば楽になるのか。相談できる相手がいないまま時間だけが過ぎていきます。</p></article>
+</div></div></section>
 
-<section id="business" class="bg-soft">
-  <div class="wrap">
-    <div class="section-head">
-      <div class="kicker">Business</div>
-      <h2>事業内容</h2>
-      <p>JMSAは2013年の設立以来、マーケティング分野のセミナー・コンテンツプロデュース事業を中核に、近年はAI導入による業務効率化支援へと事業領域を広げています。</p>
-    </div>
+<section class="ba" id="change"><div class="wrap">
+<p class="kicker">AFTER</p>
+<h2 class="title serif">導入後、社長の一日は<br>こう変わります。</h2>
+<p class="section-lead">目指すのは「AIを入れた会社」ではなく、社長と現場の一日が実際に軽くなることです。下は導入イメージです。</p>
+<div class="ba-photos">
+<figure class="ba-photo before"><img src="assets/site/965e1b2845.webp" alt="夜遅くまで書類の山に囲まれた机で疲れている年配の経営者" width="1600" height="899" loading="lazy"><figcaption>いま</figcaption></figure>
+<div class="ba-arrow" aria-hidden="true">→</div>
+<figure class="ba-photo after"><img src="assets/site/e42aa5c11f.webp" alt="明るい時間に笑顔でスタッフに手を振り、余裕を持って帰る年配の経営者" width="1600" height="900" loading="lazy"><figcaption>導入後</figcaption></figure>
+</div>
+<div class="ba-row"><div class="ba-box ba-before"><small>いま</small>問い合わせが来るたびに手を止め、文面を一から考えて返信している。</div><div class="ba-arrow" aria-hidden="true">→</div><div class="ba-box ba-after"><small>導入後</small>返信の下書きが先に用意されている。社長は読んで、直して、送るだけ。</div></div>
+<div class="ba-row"><div class="ba-box ba-before"><small>いま</small>会議のメモや日報が散らばっていて、あとで探すのに時間がかかる。</div><div class="ba-arrow" aria-hidden="true">→</div><div class="ba-box ba-after"><small>導入後</small>話した内容が整理されて残る。「あの件どうなった？」にすぐ答えられる。</div></div>
+<div class="ba-row"><div class="ba-box ba-before"><small>いま</small>月末は請求まわりの転記と確認で、毎月残業になっている。</div><div class="ba-arrow" aria-hidden="true">→</div><div class="ba-box ba-after"><small>導入後</small>転記は仕組みに任せ、数字はまとまった形で確認するだけになる。</div></div>
+<div class="ba-row"><div class="ba-box ba-before"><small>いま</small>「自分がいないと回らない」から、休みも出張も気が重い。</div><div class="ba-arrow" aria-hidden="true">→</div><div class="ba-box ba-after"><small>導入後</small>仕事の進め方が見える形で残り、任せられる範囲が少しずつ広がる。</div></div>
+<p class="ba-note">※ 変化の内容は、業種や今の仕事の進め方によって変わります。無料相談のときに、御社の場合はどこから効くか一緒に見ていきます。</p>
+<div class="ba-diag"><p>あなたの仕事のどこから任せられるか、まずは棚卸しから。</p><a class="btn btn-diag" href="https://jmsa-official.github.io/tanaoroshi/" target="_blank" rel="noopener">仕事の棚卸し診断をしてみる（無料）<span class="diag-arrow" aria-hidden="true">›</span></a></div>
+</div></section>
 
-    <div class="biz-detail">
-      <img src="assets/biz-marketing-1.jpg" alt="戦略的マーケティングコンサルティングの様子">
-      <h3>戦略的マーケティングコンサルティング</h3>
-      <p>私たちの戦略的マーケティングコンサルティングは、単なる短期的な成果を目指すのではなく、長期的に持続可能な成長を実現するための総合的な支援を行います。市場の深い理解と最新のデータ分析を基に、貴社のビジネスに最適なマーケティング戦略を構築。ターゲットの明確化から、競争優位性の強化、ブランドの価値向上に至るまで、貴社の未来をデザインします。変化する市場環境の中でも、最適な方法で成果を導くマーケティングパートナーとして共に歩みます。</p>
-    </div>
+<section id="ideas"><div class="wrap">
+<p class="kicker">WHAT WE CAN BUILD</p>
+<h2 class="title serif">こんな仕組みが作れます。</h2>
+<p class="section-lead">大きなシステムをいきなり入れるのではありません。毎日の仕事の中から、効くところを一つずつ仕組みにしていきます。</p>
+<figure class="section-photo"><img src="assets/site/a3640dcb5f.webp" alt="ノートパソコンとスマートフォンを囲んで仕組みづくりを進めるスタッフ" width="1600" height="900" loading="lazy"></figure>
+<div class="ideas">
+<article class="idea"><span class="tag">返信・対応</span><h3>問い合わせ返信の下書き係</h3><p>よくある質問への答え方を覚えさせ、返信文の下書きを先に用意。送る前に人が確認するので、安心して任せられます。</p></article>
+<article class="idea"><span class="tag">記録・整理</span><h3>会議と日報の整理係</h3><p>打ち合わせのメモや音声を、決まったこと・やること・期限に整理。あとから探せる形で残ります。</p></article>
+<article class="idea"><span class="tag">発信</span><h3>SNS・ブログの下書き係</h3><p>現場の写真や一言メモから投稿文の下書きを作ります。発信が止まっていた会社でも、続けやすくなります。</p></article>
+<article class="idea"><span class="tag">数字・書類</span><h3>見積・請求まわりの補助係</h3><p>転記や集計の下準備を任せ、人は確認に集中。月末の慌ただしさを減らします。</p></article>
+<article class="idea"><span class="tag">社内の質問</span><h3>社内ルールの相談係</h3><p>手順書や過去の資料をもとに、スタッフの「これどうするんでしたっけ？」に答える窓口を作ります。</p></article>
+<article class="idea"><span class="tag">経営者専用</span><h3>社長の右腕AI</h3><p>考えを壁打ちしたり、文章を整えたり、予定とやることを整理したり。経営者自身の仕事を支える相棒です。</p></article>
+</div></div></section>
 
-    <div class="biz-detail">
-      <img src="assets/biz-marketing-2a.jpg" alt="グループワーク形式のセミナーの様子">
-      <h3>セミナー・コンテンツのプロデュース</h3>
-      <p>私たちは、貴社のブランドやメッセージを効果的に伝えるためのセミナーやコンテンツのプロデュースを行います。ターゲットに響く「独自のマーケティングシナリオ」を駆使し、お客様にとって価値のある学びと体験を提供。業界の最前線の情報を取り入れた知識を提供し、市場のリーダーとしての地位を確立する手助けをします。また、オンライン・オフライン両方で効果的なコンテンツを制作し、参加者との顧客満足を最大化します。</p>
-    </div>
+<section class="steps" id="steps"><div class="wrap">
+<p class="kicker">JMSA 3 STEPS</p>
+<h2 class="title serif">いきなり大きく変えません。<br>3つのステップで進めます。</h2>
+<p class="section-lead">まずは身近な相棒から。慣れてきたら会社全体の仕組みへ。最後は、経営者自身の分身のような存在へ育てていきます。</p>
+<div class="steps-grid">
+<div class="steps-img"><img src="assets/site/9058430450.webp" alt="会議テーブルを囲んで仕事の進め方を話し合うスタッフ" width="1600" height="900" loading="lazy"></div>
+<div>
+<article class="step"><span class="n">1</span><div><h3>AIパートナーの導入</h3><p>まずは経営者や担当者のそばで働く相棒を一つ作ります。返信の下書き、文章の整理、調べものなど、毎日の小さな負担から軽くして「これは楽だ」を実感するところから始めます。</p><span class="who">向いている方：AIをまだ仕事で使っていない方</span></div></article>
+<article class="step"><span class="n">2</span><div><h3>AI部署の構築</h3><p>役割ごとにAIを分けて、会社の中に小さな「AI部署」を作ります。対応係、記録係、発信係のように分担させることで、属人化していた仕事が少しずつ仕組みに変わっていきます。</p><span class="who">向いている方：任せられる仕事を増やしたい会社</span></div></article>
+<article class="step"><span class="n">3</span><div><h3>自分AIの創造</h3><p>経営者の考え方や判断のクセ、会社の歴史を覚えた「自分AI」を育てます。相談相手として、またスタッフへの伝え役として、社長が現場を離れても回る土台になります。</p><span class="who">向いている方：自由な時間を増やしたい経営者</span></div></article>
+</div></div></div></section>
 
-    <div class="biz-detail">
-      <img src="assets/biz-marketing-3b.jpg" alt="マーケティングプランを解説する代表理事">
-      <h3>マーケティングに関わるセミナーの主催</h3>
-      <p>当社では、マーケティング業界のトレンドや実践的なノウハウを学べるセミナーを主催しています。最新のマーケティング戦略、ツール、データ分析の技術など、実務に役立つ内容を提供し、業界最先端の知識と経験を深める機会を創出します。また、セミナー参加者同士のネットワークを通じて、新たなビジネスチャンスをつかむことも目的にしています。マーケティングの基礎から応用まで幅広いテーマを取り扱い、企業の業績アップに貢献するための実践的な学びの場を提供します。</p>
-    </div>
+<section id="flow"><div class="wrap">
+<p class="kicker">HOW IT WORKS</p>
+<h2 class="title serif">進め方は、この順番です。</h2>
+<p class="section-lead">道具の話から入るのではなく、今の仕事の棚卸しから入ります。やることと、やらないことを先に決めるので、無駄な導入になりません。</p>
+<figure class="section-photo"><img src="assets/site/9f6ef43679.webp" alt="ホワイトボードに並べた付箋を見ながら、進め方の順番を一緒に確認する年配の経営者と担当者" width="1600" height="900" loading="lazy"></figure>
+<div class="flow">
+<article class="flow-item"><span class="fn">STEP 01</span><span class="free">無料</span><h3>無料相談で最初の1つを見つける</h3><p>30分のオンライン相談で今の仕事を伺い、時間を取られている所を一緒に見ていきます。その中から、AIに任せる「最初の1つ」を見つけます。</p></article>
+<article class="flow-item"><span class="fn">STEP 02</span><h3>全部の仕事を洗い出す</h3><p>仕事を全部書き出し、AIが効く場所と効かない場所を分けます。効果の大きさと手間の少なさで順番を決めて、計画書にします（30,000円〜・税抜）。</p></article>
+<article class="flow-item"><span class="fn">STEP 03</span><h3>小さく作って試す</h3><p>決めた仕事からAIパートナーを作り、実際の業務で試します。使いにくいところは、その場で直していきます。</p></article>
+<article class="flow-item"><span class="fn">STEP 04</span><h3>使えるまで一緒に見る</h3><p>作って終わりにはしません。現場で回っているか、精度は足りているかを見ながら、AI部署・自分AIへ段階的に広げていきます。</p></article>
+</div></div></section>
 
-    <p class="biz-note">近年はこれらのマーケティング支援に加え、AI導入による経営コンサルティング事業も展開しています。詳しくは<a href="#service">サービス内容</a>をご覧ください。</p>
-    <p class="biz-note">YouTuber・個人で活動する方向けの<a href="web/">公式サイト制作</a>もお引き受けしています（先着10名さま限定 50,000円（税抜）〜）。</p>
-  </div>
-</section>
+<section class="rep" id="rep"><div class="wrap rep-grid">
+<div class="rep-card">
+<img class="rep-photo" src="assets/site/39a26a4d37.webp" alt="一般社団法人JMSA代表理事 板谷佳朗の写真" width="639" height="639" loading="lazy">
+<p class="role">代表理事</p><p class="name">板谷 佳朗</p><p class="kana">いたや よしろう</p>
+<ul><li>2013年、一般社団法人JMSAを設立</li><li>マーケティング・セミナーコンテンツのプロデュース</li><li>AI導入・業務効率化支援</li><li>全国オンライン対応</li></ul>
+</div>
+<div class="rep-body">
+<p class="kicker">REPRESENTATIVE</p>
+<h2 class="title serif">道具を売るのではなく、<br>時間を返す仕事をしたい。</h2>
+<p>2013年の設立以来、JMSAはマーケティングとセミナーコンテンツのプロデュースを通じて、経営者や専門家が「自分の仕事に集中できる状態」を作るお手伝いをしてきました。</p>
+<p>AIは、そのための強力な道具です。ただ、道具だけを渡されても現場は変わりません。大事なのは、今の仕事を棚卸しして、どこを任せれば一番楽になるかを見極めることです。そこを一緒にやって、使えるようになるところまで伴走します。</p>
+<blockquote class="rep-quote">経営者が作業に追われる毎日を、判断とお客さまに時間を使える毎日に変える。それがJMSAのAI導入支援です。</blockquote>
+<p>「うちみたいな小さな会社でも大丈夫ですか」とよく聞かれます。大丈夫です。むしろ、人数が少ない会社ほど、一人の時間が空く効果は大きくなります。まずは無料相談で、御社の仕事のどこから効くか、一緒に見てみましょう。</p>
+<a class="btn btn-navy" href="#contact">無料相談を申し込む</a>
+</div></div></section>
 
-<section id="service">
-  <div class="wrap">
-    <div class="section-head">
-      <div class="kicker">Service</div>
-      <h2>3ステップで実現する「自由な経営」</h2>
-      <p>ツールの使い方を教えるだけで終わらせず、経営者ご本人の判断基準やトーンを理解した「AIパートナー」を一緒に育てていくことを支援します。</p>
-    </div>
-    <div class="service-grid">
-      <div class="service-card">
-        <span class="service-step">1</span>
-        <h3>AIパートナーの導入</h3>
-        <p>メール対応・議事録作成・情報収集など、日々の雑務をAIに任せられる状態をつくります。</p>
-        <ul>
-          <li>業務の棚卸しと優先順位設計</li>
-          <li>業務専用テンプレート・自動応答の整備</li>
-          <li>AIパートナーの運用トレーニング</li>
-        </ul>
-      </div>
-      <div class="service-card">
-        <span class="service-step">2</span>
-        <h3>AI部署の構築</h3>
-        <p>リサーチ・制作・品質管理を、複数のAIが分担して並行稼働する体制を構築します。</p>
-        <ul>
-          <li>役割別のAIチーム編成</li>
-          <li>並列稼働できる業務フロー設計</li>
-          <li>品質チェック・ブランド整合性の担保</li>
-        </ul>
-      </div>
-      <div class="service-card">
-        <span class="service-step">3</span>
-        <h3>自分AIの創造</h3>
-        <p>経営者ご本人の判断基準を学習したAIが、AI部署への指示出しまでを担う仕組みをつくります。</p>
-        <ul>
-          <li>判断基準・価値観の言語化</li>
-          <li>意思決定を代行する仕組みの構築</li>
-          <li>継続的な運用・改善サポート</li>
-        </ul>
-      </div>
-    </div>
-    <div class="shindan">
-      <div>
-        <h3>どの仕事をAIに任せられるか、無料で診断できます</h3>
-        <p>「仕事の棚卸しシート」に毎週の仕事と時間を書くと、最初にAIに任せる仕事の候補が出ます。登録は要りません。</p>
-      </div>
-      <a class="btn-primary" href="tanaoroshi/" target="_blank" rel="noopener">簡易診断をしてみる</a>
-    </div>
-  </div>
-</section>
+<section id="faq"><div class="wrap faq-grid">
+<div>
+<p class="kicker">FAQ</p>
+<h2 class="title serif">よくある質問</h2>
+<p class="section-lead">申し込む前に気になることをまとめました。ここにないことは、無料相談のときにそのまま聞いてください。</p>
+<figure class="faq-photo"><img src="assets/site/d85b9094b0.webp" alt="テーブルを挟んで相談する年配の店主と、話を聞く担当者" width="1600" height="900" loading="lazy"></figure>
+</div>
+<div class="faq-list">
+<details><summary><span class="q">Q</span>パソコンが苦手でも大丈夫ですか？<span class="plus">＋</span></summary><p class="a">大丈夫です。専門用語はできるだけ使わず、普段の仕事の言葉で説明します。操作も、慣れた方法の延長で使える形を一緒に考えます。</p></details>
+<details><summary><span class="q">Q</span>遠方でも相談できますか？<span class="plus">＋</span></summary><p class="a">はい。全国オンライン対応です。仕事の棚卸しから導入の伴走まで、オンライン会議で進められます。</p></details>
+<details><summary><span class="q">Q</span>無料相談では何をしますか？<span class="plus">＋</span></summary><p class="a">30分のZoomで今の仕事を伺い、AIに任せる「最初の1つ」を一緒に見つけます。相談だけでも構いません。全部の仕事を洗い出して計画書にする作業は、有料（30,000円〜・税抜）です。</p></details>
+<details><summary><span class="q">Q</span>無料相談を受けたら、必ず契約しないといけませんか？<span class="plus">＋</span></summary><p class="a">いいえ。話を聞いてから決めてください。合わないと感じたら、そのまま終わって構いません。無理な勧誘はしません。</p></details>
+<details><summary><span class="q">Q</span>個人事業主でも頼めますか？<span class="plus">＋</span></summary><p class="a">はい。中小企業だけでなく、個人事業主の方も対象です。一人で全部を抱えている方ほど、AIパートナーの効果を感じやすいです。</p></details>
+<details><summary><span class="q">Q</span>今使っている道具を全部変える必要がありますか？<span class="plus">＋</span></summary><p class="a">基本的には、今の進め方を大きく変えずに始めます。新しい道具が必要な場合は、なぜ必要なのかを説明したうえで、一緒に決めます。</p></details>
+</div></div></section>
 
-<section id="rep" class="bg-soft">
-  <div class="wrap">
-    <div class="section-head">
-      <div class="kicker">Representative</div>
-      <h2>代表者挨拶</h2>
-    </div>
-    <div class="rep">
-      <img src="assets/representative.jpg" alt="代表理事 板谷佳朗">
-      <div>
-        <div class="rep-name">板谷 佳朗</div>
-        <div class="rep-title">代表理事</div>
-        <div class="rep-body">
-          <p>「AIを使いましょう」という情報は、今や世の中に溢れています。しかし、その多くはツールの使い方を教えて終わるものです。私たちが大切にしているのは、そのAIが経営者ご本人の「パートナー」になれるかどうかという点です。</p>
-          <p>この仕組みは、私自身が法人運営の現場でAIパートナーと共に設計・実践してきたものを土台にしています。頭の中で考えた理論ではなく、実際に使い続けてきた実証済みの方法です。</p>
-          <p>本当に大切なことに時間を使える経営者を、一人でも多く増やしていくことがJMSAの使命だと考えています。</p>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
+<section class="contact" id="contact"><div class="wrap contact-grid">
+<div>
+<p class="kicker">FREE CONSULTATION</p>
+<h2 class="title serif">まずは、気軽にご相談ください。</h2>
+<p class="section-lead">30分のZoomで今の仕事を伺い、AIに任せる「最初の1つ」を一緒に見つけます。無理な勧誘はしません。</p>
+<div class="contact-points">
+<div class="point"><span class="pn">1</span><div><h3>まずは現状を聞かせてください</h3><p>一日の流れ、面倒な作業、任せたい仕事をそのまま教えてください。</p></div></div>
+<div class="point"><span class="pn">2</span><div><h3>最初の1つを一緒に見つけます</h3><p>どこから手をつければ一番楽になるかをお伝えします。</p></div></div>
+<div class="point"><span class="pn">3</span><div><h3>進めるかどうかは、そのあとで</h3><p>持ち帰って、ゆっくり決めてください。</p></div></div>
+</div>
+<div class="mail-box"><p>メールでのご相談も受け付けています</p><a href="mailto:dream100marketing@gmail.com">dream100marketing@gmail.com</a></div>
+<div class="line-box"><p>LINEからもご連絡いただけます。まずは一言、「相談したい」と送ってください。</p><a class="btn btn-line" href="https://lin.ee/5nRz021" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3C6.5 3 2 6.6 2 11.1c0 4 3.5 7.3 8.2 7.9.3.1.8.2.9.5.1.3.1.7 0 1l-.2 1.1c0 .3-.2 1.2 1 .7 1.3-.6 6.9-4.1 9.4-7C22.6 13.7 22 12.4 22 11.1 22 6.6 17.5 3 12 3z" fill="currentColor"/></svg>LINEで連絡する</a></div>
+<div class="diag-box"><h3>まずは仕事の棚卸し診断から</h3><p>相談の前に、自分の仕事を整理しておきたい方へ。どの仕事に時間が取られているか、無料で見える形にできます。</p><a class="btn btn-diag" href="https://jmsa-official.github.io/tanaoroshi/" target="_blank" rel="noopener">仕事の棚卸し診断をしてみる（無料）<span class="diag-arrow" aria-hidden="true">›</span></a></div>
+</div>
 
-<section id="contact">
-  <div class="wrap">
-    <div class="section-head">
-      <div class="kicker">Contact</div>
-      <h2>お問い合わせ</h2>
-      <p>無料相談を随時受け付けております。まずはお気軽にご連絡ください。</p>
-    </div>
-    <div class="contact-box">
-      <div>
-        <div class="contact-item">
-          <div class="contact-label">法人名</div>
-          <div class="contact-value">一般社団法人JMSA</div>
-        </div>
-      </div>
-      <div>
-        <div class="contact-item">
-          <div class="contact-label">メールアドレス</div>
-          <div class="contact-value"><a href="mailto:dreamshift2010@gmail.com">dreamshift2010@gmail.com</a></div>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
+<div class="book-card">
+<h3>無料相談の予約</h3>
+<p class="form-sub">空いている日時を選ぶだけで予約できます。</p>
+<ul class="book-list"><li><b>時間</b>30分</li><li><b>方法</b>Zoom（全国どこからでも）</li><li><b>費用</b>無料</li><li><b>お話しする人</b>代表理事　板谷 佳朗</li></ul>
+<a class="btn btn-blue" href="https://timerex.net/s/itaya/13a1db0b" target="_blank" rel="noopener">日時を選んで予約する</a>
+<p class="form-note">予約には、外部の日程調整サービス「TimeRex」を使います。日時が合わないときは、メールかLINEでご連絡ください。</p>
+</div>
+</div></section>
+</div>
+</main>
 
-<footer>
-  &copy; 2013–2026 一般社団法人JMSA All Rights Reserved.
-</footer>
+<footer><div class="wrap">
+<div class="footer-grid">
+<div><p style="margin:0 0 10px"><b>一般社団法人JMSA</b></p><p style="margin:0">マーケティング・セミナーコンテンツのプロデュースと、AI導入・業務効率化支援。全国オンライン対応。</p></div>
+<div><p style="margin:0 0 10px"><b>会社概要</b></p><ul><li>設立：2013年</li><li>代表理事：板谷 佳朗（いたや よしろう）</li><li>所在地：〒115-0045<br>東京都北区赤羽1-7-9 赤羽第一葉山ビル4F</li><li>メール：<a href="mailto:dream100marketing@gmail.com" style="word-break:break-all">dream100marketing@gmail.com</a></li></ul></div>
+<div><p style="margin:0 0 10px"><b>リンク</b></p><ul>
+<li><a href="./">ホーム</a></li><li><a href="service/">サービス</a></li><li><a href="portfolio/">ポートフォリオ</a></li><li><a href="pricing/">料金体系</a></li><li><a href="column/">コラム</a></li><li><a href="#contact">無料相談</a></li><li><a href="https://jmsa-official.github.io/web/" target="_blank" rel="noopener">公式サイト制作のご案内</a></li>
+<li style="margin-top:14px"><b>開示情報</b></li><li><a href="company/">事業者情報</a></li><li><a href="privacy/">プライバシーポリシー</a></li><li><a href="security/">情報セキュリティ基本方針</a></li>
+</ul></div>
+</div>
+<p class="copyright">© 一般社団法人JMSA</p>
+</div></footer>
 
+<div class="sticky-cta"><a href="#contact">無料相談を申し込む</a></div>
+<script src="assets/site/script.js?v=b1b3d873"></script>
 </body>
 </html>
