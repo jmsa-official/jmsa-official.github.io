@@ -29,7 +29,7 @@ h3{font-size:22px;line-height:1.5}
 /* 一番上 */
 .hero{position:relative;height:calc(100svh - var(--head) - var(--sample));min-height:640px;max-height:900px}
 .hero-img{position:absolute;inset:0 0 0 42%;overflow:hidden}
-.hero-img img{width:100%;height:100%;object-fit:cover;object-position:52% 50%}
+.hero-img img{width:100%;height:100%;object-fit:cover;object-position:58% 50%}
 .hero-h{position:absolute;z-index:2;top:0;left:42%;transform:translateX(-50%);writing-mode:vertical-rl;background:var(--base);padding:40px 26px 48px;font-size:clamp(44px,min(4.5vw,8vh),68px);line-height:1.5;letter-spacing:.08em;white-space:nowrap;font-feature-settings:"vpal"}
 .hero-h span{display:block}
 .hero-h span+span{padding-top:1.4em}
@@ -51,6 +51,7 @@ h3{font-size:22px;line-height:1.5}
 .story{position:relative;background:#0c1511;color:var(--base)}
 .story-bg{position:sticky;top:0;height:100vh;overflow:hidden}
 .story-bg img{width:100%;height:100%;object-fit:cover;object-position:0 50%;filter:brightness(calc(.55 + var(--d,0)*.75))}
+.story-bg::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(10,18,14,0) 26%,rgba(10,18,14,.84) 52%)}
 .story-in{position:relative;margin-top:-100vh;padding:0 0 22vh}
 .beat{min-height:78vh;display:flex;flex-direction:column;justify-content:center;width:min(440px,36vw);margin-left:56vw;font-size:18px;line-height:2.1}
 .beat-v{min-height:100vh;width:auto;margin-left:0;padding-right:12vw;align-items:flex-end}
@@ -166,7 +167,7 @@ details p{padding:0 48px 28px 4px}
 .nav.open{display:flex}.nav a{padding:13px 0;font-size:17px;border-top:1px solid var(--line)}
 .hero{height:auto;min-height:0;max-height:none}
 .hero-img{position:static;height:min(50svh,430px)}
-.hero-img img{object-position:56% 50%}
+.hero-img img{object-position:55% 50%}
 .hero-h{left:22px;transform:none;font-size:clamp(28px,min(8.4vw,4.2svh),38px);padding:16px 10px 20px;height:auto}
 .hero-t{position:static;width:auto;padding:22px 22px 0}
 .hero-who br{display:none}.hero-who{font-size:20px;margin-bottom:10px}
@@ -175,7 +176,7 @@ details p{padding:0 48px 28px 4px}
 .worry,.master,.flow,.faq{grid-template-columns:minmax(0,1fr);gap:36px;padding-block:88px}
 .worry dl>div+div{margin-top:36px}.worry dt{font-size:22px}
 .story-bg img{object-position:24% 50%}
-.story-bg::after{content:"";position:absolute;inset:0;background:rgba(10,18,14,.32)}
+.story-bg::after{content:"";position:absolute;inset:0;background:rgba(10,18,14,.46)}
 .beat{width:auto;margin:0;padding:0 28px;min-height:66vh;font-size:17px}
 .beat-v{padding:0 28px;min-height:100vh}
 .beat-v h2{font-size:clamp(34px,min(10vw,6svh),44px)}
