@@ -83,7 +83,7 @@ h1{font-family:"Zen Kaku Gothic New",sans-serif;font-size:20px;line-height:1.5;m
 .walk{width:min(1040px,100% - 48px);margin:96px auto 0}
 .walk h2{color:var(--green-deep)}
 .walk p:last-child{margin-bottom:0}
-.director{background:var(--cream-deep)}
+.director{background:var(--cream)}
 .director-grid{display:grid;grid-template-columns:1.2fr .8fr;gap:64px;align-items:start}
 .photo-frame{
   margin-top:48px;border:1px solid var(--green);border-radius:16px;
@@ -136,7 +136,7 @@ p,dd,dt{word-break:auto-phrase}
 .btn-light{background:var(--cream);color:var(--green)}
 .btn-light:hover{background:var(--cream-deep)}
 @media (min-width:961px){
-  .catch{font-size:clamp(40px,3.4vw,48px)}
+  .catch{font-size:clamp(40px,3.9vw,56px)}
   .hero-photo img{object-position:62% center}
 }
 @media (max-width:960px){
@@ -152,7 +152,7 @@ p,dd,dt{word-break:auto-phrase}
   .hero-text{padding-top:32px}
   .hero-actions{display:none}
   h1{font-size:20px}
-  .catch{font-size:36px}
+  .catch{font-size:clamp(34px,10vw,44px)}
   .manga .wrap{grid-template-columns:1fr;gap:48px}
   .price-list div{grid-template-columns:1fr;gap:8px}
   .price-list dd{text-align:left}
