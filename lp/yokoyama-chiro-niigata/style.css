@@ -16,7 +16,7 @@ body{
   line-height:1.9;
 }
 img{display:block;max-width:100%;height:auto}
-h1,h2,.catch,.one-line,.footer-name{
+h1,h2,.catch,.footer-name{
   font-family:"Shippori Mincho","Hiragino Mincho ProN",serif;
   letter-spacing:.03em;
   font-feature-settings:"palt";
@@ -80,11 +80,9 @@ h1{font-family:"Zen Kaku Gothic New",sans-serif;font-size:20px;line-height:1.5;m
 .prevention cite{font-size:14px;font-style:normal}
 .wide-photo{margin:96px 0 0}
 .wide-photo img{width:100%;height:min(72vh,640px);object-fit:cover}
-.one-line{
-  font-size:32px;line-height:1.5;text-align:left;
-  width:min(1040px,100% - 48px);margin:96px auto 0;max-width:none;
-  color:var(--green-deep);
-}
+.walk{width:min(1040px,100% - 48px);margin:96px auto 0}
+.walk h2{color:var(--green-deep)}
+.walk p:last-child{margin-bottom:0}
 .director{background:var(--cream-deep)}
 .director-grid{display:grid;grid-template-columns:1.2fr .8fr;gap:64px;align-items:start}
 .photo-frame{
@@ -166,7 +164,7 @@ p,dd,dt{word-break:auto-phrase}
   .manga-photo figcaption{left:24px;bottom:24px;font-size:28px;padding:16px 24px}
   .wide-photo{margin-top:64px}
   .wide-photo img{height:48vh}
-  .one-line{font-size:24px;margin-top:64px}
+  .walk{margin-top:64px}
   .director-grid{grid-template-columns:1fr;gap:48px}
   .director-photo img{height:480px}
   .map iframe{height:360px}
