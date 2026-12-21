@@ -109,6 +109,10 @@ h1{font-family:"Zen Kaku Gothic New",sans-serif;font-size:20px;line-height:1.5;m
 .price-note{margin-bottom:48px}
 .price{background:var(--green);color:var(--cream)}
 .price .text-link{color:var(--cream)}
+.faq-list{margin:0;border-top:1px solid var(--green)}
+.faq-item{padding:32px 0;border-bottom:1px solid var(--green)}
+.faq-item dt{font-weight:700;font-size:20px;line-height:1.5;margin:0 0 8px;color:var(--green-deep)}
+.faq-item dd{margin:0;max-width:40em}
 .access{padding-bottom:0}
 .access-address{font-size:20px;line-height:1.8}
 .map{margin-top:64px}
@@ -123,7 +127,7 @@ h1{font-family:"Zen Kaku Gothic New",sans-serif;font-size:20px;line-height:1.5;m
 .fixed-actions{display:none}
 .reveal{opacity:0;transform:translateY(12px);transition:opacity .6s cubic-bezier(.22,1,.36,1),transform .6s cubic-bezier(.22,1,.36,1)}
 .reveal.is-visible{opacity:1;transform:none}
-p,dd{word-break:auto-phrase}
+p,dd,dt{word-break:auto-phrase}
 .sp-br{display:none}
 .first-item .text-link{white-space:nowrap}
 .manga-frame{border-radius:0;width:100%;max-width:400px;justify-self:end}
