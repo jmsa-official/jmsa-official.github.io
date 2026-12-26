@@ -1,0 +1,50 @@
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:"Hiragino Kaku Gothic ProN","Noto Sans JP",sans-serif;color:#14323a;line-height:1.85;font-size:17px;background:#fff;word-break:auto-phrase}
+.band{margin:0;background:#0b5563;color:#fff;text-align:center;font-size:13px;padding:7px 12px}
+.wrap{max-width:1120px;margin:0 auto;padding-left:24px;padding-right:24px}section{padding:72px 0;scroll-margin-top:20px}
+h1{font-size:clamp(34px,3.7vw,56px);line-height:1.25;margin:14px 0 20px;letter-spacing:.01em}
+h2{font-size:clamp(29px,3.4vw,44px);line-height:1.35;margin:0 0 24px}
+p{margin:0 0 18px}strong{color:#0b5563}.core strong,.core h2,footer strong{color:#fff}
+.hero{display:grid;grid-template-columns:minmax(0,1.02fr) minmax(0,.98fr);align-items:stretch;min-height:640px}
+.hero-text{padding:64px 24px 56px max(24px,calc((100vw - 1120px)/2 + 24px));align-self:center}
+.place{font-weight:700;color:#c24d6d;margin:0}.lead{font-size:19px}
+.buttons{display:flex;flex-wrap:wrap;gap:12px;margin:26px 0 16px}
+.btn{display:inline-flex;align-items:center;min-height:52px;padding:12px 22px;text-decoration:none;font-weight:700;border:2px solid #c24d6d}
+.btn.main{background:#c24d6d;color:#fff}.btn.sub{color:#a83a58;background:#fff}
+.trust{font-size:15px;color:#48666e}
+figure{margin:0}figure img{display:block;width:100%;height:100%;object-fit:cover}
+figcaption{font-size:11px;color:#5b767d;padding:6px 2px}
+.hero-photo{display:flex;flex-direction:column}.hero-photo img{flex:1;min-height:420px}.hero-photo figcaption{padding-left:12px}
+.core{background:#0b5563;color:#eef7f8;padding:84px 0}.core h2{font-size:clamp(34px,4.4vw,58px)}
+.core-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:44px;align-items:center}
+.core figure img{aspect-ratio:4/3}.core figcaption{color:#bcd8dc}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px;align-items:center}
+.two figure img{aspect-ratio:4/3}
+.rooms{background:#eef6f7}
+.notes{margin:22px 0 0;padding-left:1.2em}.notes li{margin-bottom:10px}
+.price-note{font-size:15px;color:#48666e}
+.price{width:100%;max-width:760px;border-collapse:collapse;font-size:18px}
+.price th,.price td{padding:12px 10px;border-bottom:1px solid #c9dde0;text-align:right;white-space:nowrap}
+.price tbody th{text-align:left;font-weight:400}.price thead th{font-size:15px;color:#48666e}
+.price .kind th{font-weight:700;color:#0b5563;border-bottom:3px solid #0b5563;padding-top:26px}
+.kids{margin:0;border-top:3px solid #0b5563}.kids div{display:grid;grid-template-columns:140px 1fr;gap:20px;padding:18px 0;border-bottom:1px solid #c9dde0}
+.kids dt{font-weight:700;color:#0b5563;font-size:20px}.kids dd{margin:0}
+.dinner{padding-top:0}
+.pc-cta{margin-top:30px}
+.access{background:#fdf0f3}.addr{font-weight:700;font-size:18px}.small{font-size:14px;color:#48666e}
+.access iframe{width:100%;aspect-ratio:2.4/1;border:0;margin-top:44px;background:#dcebee}
+footer{background:#0b5563;color:#eef7f8;padding:40px 0 90px}footer p{margin-bottom:8px}
+.fixed{display:none}
+@media(max-width:960px){.hero{grid-template-columns:1fr;min-height:0}.hero-text{padding:40px 24px 28px}.hero-photo img{min-height:0;aspect-ratio:16/10}
+.core-grid,.two{grid-template-columns:1fr;gap:28px}.rev figure{order:-1}section{padding:46px 0}.core{padding:56px 0}}
+@media(max-width:640px){body{font-size:16px;padding-bottom:64px}.wrap{padding-left:20px;padding-right:20px}h1{font-size:min(34px,9vw)}h2{font-size:28px}.core h2{font-size:32px}
+.hero-text{padding:34px 20px 24px}.lead{font-size:17px}.buttons{gap:10px}.btn{padding:11px 16px;min-height:50px}
+.price{font-size:16px}.price th,.price td{padding:10px 4px}.kids div{grid-template-columns:64px 1fr;gap:12px;padding:15px 0}.kids dt{font-size:16px}
+.access iframe{aspect-ratio:4/3}
+.fixed{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:10;background:#fff;border-top:1px solid #c9dde0;padding:8px;gap:8px}
+.fixed a{flex:1;text-align:center;text-decoration:none;font-weight:700;color:#0b5563;border:2px solid #0b5563;padding:10px 4px;font-size:min(15px,4vw);white-space:nowrap}
+.fixed a.fmain{background:#c24d6d;border-color:#c24d6d;color:#fff}
+footer{padding-bottom:40px}}
+
+.nb{white-space:nowrap}.cancel-note{margin-top:24px;font-size:15px}
+
+.access .two{align-items:start}
