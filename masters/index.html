@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex"><title>Vote — Masters of Japan</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#091f3e;color:#f2e3bd;font:18px/1.55 Georgia,"Times New Roman",serif;text-align:center}
+main{max-width:760px;margin:auto;padding:40px 20px 56px}h1{font:400 clamp(30px,7vw,46px)/1.15 Didot,"Bodoni MT",Georgia,serif;margin:0 0 12px;text-wrap:balance}
+p{margin:0 auto 16px;max-width:34em}.brand{letter-spacing:.14em;font-size:15px;margin-bottom:28px}
+.row{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:28px 0}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+.book img{width:100%;height:auto;display:block;border:1px solid #f2e3bd66}.book span{display:block;margin-top:10px;font-weight:700;line-height:1.25}
+.book:hover img{border-color:#f2e3bd}.wide{display:block;width:100%;background:#c9281f;color:#fff;font-weight:700;padding:16px;border-radius:8px;font-size:20px}
+.wide:hover{background:#b0221a}:focus-visible{outline:3px solid #f2e3bd;outline-offset:3px}
+.small{font-size:16px;margin-top:10px}.link{text-decoration:underline;margin-top:20px;padding:10px}
+#pick{display:block;width:min(260px,60vw);height:auto;margin:24px auto;border:1px solid #f2e3bd66}#pick[hidden],[hidden]{display:none}
+footer{margin-top:44px;padding-top:20px;border-top:1px solid #f2e3bd44;font-size:15px}
+</style></head><body><main>
+<p class="brand">MASTERS OF JAPAN</p>
+<section id="choose"><h1 id="q">Which story should we finish first?</h1><p id="sub">Tap your choice. One tap is your vote.</p>
+<div class="row"><button class="book" data-v="kano"><img src="kano.jpg" alt="" width="640" height="960"><span>The Gentle Way</span></button>
+<button class="book" data-v="hokusai"><img src="hokusai.jpg" alt="" width="640" height="960"><span>Hokusai</span></button>
+<button class="book" data-v="musashi"><img src="musashi.jpg" alt="" width="640" height="960"><span>Musashi</span></button></div>
+<div id="allbox"><button class="wide" data-v="all">I want all three</button><p class="small">The complete set of three books. It will cost more than a single book.</p></div></section>
+<section id="done" hidden><h1 tabindex="-1" id="msg"></h1><img id="pick" alt="" width="640" height="960" hidden>
+<p id="note">The full books are not finished yet. Your vote helps us decide which one to make first.</p>
+<p>When a full book is released, readers on our email list will get a 20% off coupon.</p>
+<button class="link" id="again">Change my vote</button></section>
+<p id="err" role="alert" hidden>Sorry, your vote could not be sent. Please try again later.</p>
+<footer>JMSA — Japan Manga &amp; Story Arts<br>We record only your choice, the time, where you tapped (PDF or email), and a random number that prevents double counting.</footer>
+</main><script>
+// 集計用のURL（Google Apps Script）。空のままだと票は記録されない
+const ENDPOINT='https://script.google.com/macros/s/AKfycbz22oPCfeJtUMlpBrAzECaWifJ-TAjggHJi8Fmrtu7hKaPviTWc9i95Ir2JQJLib7Ph4w/exec';
+const N={kano:'The Gentle Way',hokusai:'Hokusai',musashi:'Musashi'},$=i=>document.getElementById(i),P=new URLSearchParams(location.search);
+let mem={},vote='';const src=['pdf','mail'].includes(P.get('s'))?P.get('s'):'web';
+const store=(k,v)=>{try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){if(v===undefined)return mem[k];mem[k]=v}};
+let id=store('moj_id');if(!id){id=Array.from(crypto.getRandomValues(new Uint8Array(8)),b=>b.toString(16).padStart(2,'0')).join('');store('moj_id',id)}
+async function send(v,first){$('err').hidden=true;if(!ENDPOINT){$('err').textContent='Test version: votes are not recorded yet.';$('err').hidden=false;return}
+ try{const r=await fetch(ENDPOINT,{method:'POST',keepalive:true,body:JSON.stringify({id,vote:v,first:first||'',src})});if((await r.text())!=='ok')throw 0}catch(e){$('err').hidden=false}}
+function ask(all){$('choose').hidden=false;$('done').hidden=true;$('allbox').hidden=all;$('q').textContent=all?'All three — thank you! Which one first?':'Which story should we finish first?';
+ $('sub').textContent=all?'We have your vote for the set. Tap the book you would like to read first.':'Tap your choice. One tap is your vote.'}
+function done(k,all){$('choose').hidden=true;$('done').hidden=false;$('msg').textContent=all?'Thank you! All three, starting with '+N[k]+'.':'Thank you! You voted for '+N[k]+'.';$('pick').src=k+'.jpg';$('pick').hidden=false;$('msg').focus()}
+function choose(v){if(vote==='all'&&N[v]){send('all',v);done(v,true);return}vote=v;send(v);v==='all'?ask(true):done(v,false)}
+document.querySelectorAll('[data-v]').forEach(b=>b.onclick=()=>choose(b.dataset.v));$('again').onclick=()=>{vote='';ask(false)};
+const v=P.get('v');if(N[v]||v==='all')choose(v);
+</script></body></html>
