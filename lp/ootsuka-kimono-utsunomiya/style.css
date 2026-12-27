@@ -1,0 +1,86 @@
+:root{--ink:#22201d;--indigo:#274156;--red:#b33a2b;--paper:#fdfcf9;--line:#d8d2c4}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Hiragino Kaku Gothic ProN","Yu Gothic",sans-serif;color:var(--ink);background:var(--paper);line-height:1.85;font-size:16px;word-break:auto-phrase}
+h1,h2,h3{font-family:"Hiragino Mincho ProN","Yu Mincho",serif;line-height:1.45;margin:0 0 .6em}
+h2{font-size:clamp(26px,3.4vw,38px)}
+h3{font-size:20px;margin-top:1.4em}
+p{margin:0 0 1em}
+img{max-width:100%;display:block}
+figure{margin:0;position:relative}
+figcaption{position:absolute;left:10px;bottom:10px;background:rgba(253,252,249,.92);font-size:11px;padding:2px 8px;line-height:1.5;white-space:nowrap}
+.wrap{max-width:1080px;margin:0 auto;padding:44px 24px}
+.band{margin:0;background:var(--indigo);color:#fff;text-align:center;font-size:13px;padding:6px 12px;line-height:1.6}
+.hero{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);max-width:1240px;margin:0 auto}
+.hero-text{padding:56px 40px 48px 24px;align-self:center}
+.shop{font-size:15px}
+.shop strong{font-size:20px;font-family:"Hiragino Mincho ProN","Yu Mincho",serif}
+h1{font-size:clamp(34px,3.7vw,52px)}
+.lead{font-size:17px}
+.trust{border-top:2px solid var(--red);padding-top:12px}
+.hero-photo img{width:100%;height:100%;object-fit:cover;min-height:460px}
+.btns{display:flex;gap:12px;flex-wrap:wrap;margin:20px 0 12px}
+.btn{display:inline-flex;align-items:center;min-height:52px;padding:10px 22px;text-decoration:none;font-weight:700;border:2px solid var(--red)}
+.btn.main{background:var(--red);color:#fff}
+.btn.sub{color:var(--red);background:#fff}
+.small{font-size:14px;color:#55504a}
+.core{background:var(--indigo);color:#fff;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr)}
+.core .wrap{padding:52px 40px 52px 24px;max-width:680px;margin-left:auto}
+.core h2{font-size:clamp(30px,3.6vw,46px)}
+.core .big{font-size:20px;font-family:"Hiragino Mincho ProN","Yu Mincho",serif}
+.core .name{font-size:18px;border-top:1px solid rgba(255,255,255,.5);padding-top:14px}
+.core-photo img{width:100%;height:100%;object-fit:cover;min-height:400px}
+.two{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:40px;align-items:start}
+.two figure img{width:100%;height:100%;object-fit:cover}
+.alt{background:#f3efe6}
+.table-wrap{overflow-x:auto;margin:12px 0}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{border-bottom:1px solid var(--line);padding:9px 10px;text-align:left;vertical-align:top}
+th{border-bottom:2px solid var(--ink);font-weight:700}
+td.price{text-align:right;white-space:nowrap;font-weight:700}
+.nowrap{white-space:nowrap}
+.wide{margin-top:40px}
+.wide img{width:100%;height:420px;object-fit:cover;object-position:center 35%}
+.q{font-weight:700;margin-top:1.6em;margin-bottom:.3em}
+.addr{font-size:17px;margin-top:28px}
+.map iframe{width:100%;aspect-ratio:2/1;border:0}
+a{color:var(--indigo)}
+footer{background:var(--indigo);color:#fff}
+footer .wrap{padding:36px 24px 110px}
+footer p{margin:0}
+.fixed{display:none}
+@media(max-width:960px){
+  .hero,.core,.two{grid-template-columns:1fr}
+  .hero-text{padding:36px 24px 28px}
+  h1{font-size:40px}
+  .hero-photo img{min-height:0;height:420px}
+  .core .wrap{margin:0;padding:56px 24px 40px}
+  .core-photo img{min-height:0;height:380px}
+  .wrap{padding:40px 24px}
+}
+@media(max-width:640px){
+  body{font-size:15.5px;padding-bottom:76px}
+  h1{font-size:min(32px,8.4vw)}
+  h2{font-size:26px}
+  .core h2{font-size:29px}
+  .hero-photo img{height:340px}
+  .wide img{height:300px}
+  .map iframe{aspect-ratio:4/3}
+  table{font-size:14px}
+  th,td{padding:8px 6px}
+  .btns .btn{flex:1;justify-content:center;padding:10px 6px;font-size:min(15px,4vw)}
+  .fixed{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:10;background:#fff;border-top:1px solid var(--line)}
+  .fixed a{flex:1;text-align:center;padding:14px 4px;font-weight:700;text-decoration:none;font-size:min(15px,3.9vw);min-height:52px}
+  .fixed a:first-child{background:var(--red);color:#fff}
+  .fixed a:last-child{color:var(--red)}
+  .fixed.hide{display:none}
+  footer .wrap{padding-bottom:36px}
+}
+
+figcaption{color:#22201d}
+.btn{flex-wrap:wrap;column-gap:.4em}
+.two figure{position:sticky;top:24px}
+.two figure img{height:auto;max-height:640px;object-position:center top}
+@media(max-width:960px){.two figure{position:relative;top:0}.two figure img{max-height:460px}}
+@media(max-width:400px){table{font-size:13px}th,td{padding:8px 3px}}
+
+th.r,td.r{text-align:right}
