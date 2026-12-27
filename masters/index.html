@@ -10,6 +10,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .book img{width:100%;height:auto;display:block;border:1px solid #f2e3bd66}.book span{display:block;margin-top:10px;font-weight:700;line-height:1.25}
 .book:hover img{border-color:#f2e3bd}.wide{display:block;width:100%;background:#c9281f;color:#fff;font-weight:700;padding:16px;border-radius:8px;font-size:20px}
 .wide:hover{background:#b0221a}:focus-visible{outline:3px solid #f2e3bd;outline-offset:3px}
+form{margin:36px auto 0;padding:24px 18px;border:1px solid #f2e3bd66;border-radius:8px;max-width:520px}form label{display:block;font-weight:700;font-size:20px;line-height:1.3}form input[type=email]{width:100%;font:inherit;padding:13px;margin:14px 0;border:1px solid #f2e3bd;border-radius:8px;background:#fff;color:#111}form .hp{position:absolute;left:-9999px}.wide:disabled{opacity:.6}
 .small{font-size:16px;margin-top:10px}.link{text-decoration:underline;margin-top:20px;padding:10px}
 #pick{display:block;width:min(260px,60vw);height:auto;margin:24px auto;border:1px solid #f2e3bd66}#pick[hidden],[hidden]{display:none}
 footer{margin-top:44px;padding-top:20px;border-top:1px solid #f2e3bd44;font-size:15px}
@@ -22,9 +23,13 @@ footer{margin-top:44px;padding-top:20px;border-top:1px solid #f2e3bd44;font-size
 <div id="allbox"><button class="wide" data-v="all">I want all three</button><p class="small">The complete set of three books. It will cost more than a single book.</p></div><p><a class="link" style="color:inherit;display:inline-block" href="read/">Read the free samples first</a></p></section>
 <section id="done" hidden><h1 tabindex="-1" id="msg"></h1><img id="pick" alt="" width="640" height="960" hidden>
 <p id="note">The full books are not finished yet. Your vote helps us decide which one to make first.</p>
+<form id="mail"><label for="em">Email me when a full book is ready</label><p class="small">Optional. Your vote is already counted.</p>
+<input type="email" id="em" name="email" autocomplete="email" maxlength="254" placeholder="you@example.com" required><input class="hp" id="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+<button class="wide" id="join">Keep me posted</button><p class="small">We will use your address only for news about these books. You can unsubscribe at any time.</p><p id="merr" role="alert" hidden>Sorry, that did not work. Please try again later.</p></form>
+<p id="mok" role="status" hidden>Thank you! We will email you when a full book is ready.</p>
 <button class="link" id="again">Change my vote</button></section>
 <p id="err" role="alert" hidden>Sorry, your vote could not be sent. Please try again later.</p>
-<footer>JMSA — Japan Manga &amp; Story Arts<br>We record only your choice, the time, where you tapped (PDF, email or website), and a random number that prevents double counting.</footer>
+<footer>JMSA — Japan Manga &amp; Story Arts<br>We record only your choice, the time, where you tapped (PDF, email or website), and a random number that prevents double counting. Your email address is saved only if you send it to us.</footer>
 </main><script>
 // 集計用のURL（Google Apps Script）。空のままだと票は記録されない
 const ENDPOINT='https://script.google.com/macros/s/AKfycbz22oPCfeJtUMlpBrAzECaWifJ-TAjggHJi8Fmrtu7hKaPviTWc9i95Ir2JQJLib7Ph4w/exec';
@@ -39,5 +44,7 @@ function ask(all){$('choose').hidden=false;$('done').hidden=true;$('allbox').hid
 function done(k,all){$('choose').hidden=true;$('done').hidden=false;$('msg').textContent=all?'Thank you! All three, starting with '+N[k]+'.':'Thank you! You voted for '+N[k]+'.';$('pick').src=k+'.jpg';$('pick').hidden=false;$('msg').focus()}
 function choose(v){if(vote==='all'&&N[v]){send('all',v);done(v,true);return}vote=v;send(v);v==='all'?ask(true):done(v,false)}
 document.querySelectorAll('[data-v]').forEach(b=>b.onclick=()=>choose(b.dataset.v));$('again').onclick=()=>{vote='';ask(false)};
+$('mail').onsubmit=async e=>{e.preventDefault();$('merr').hidden=true;$('join').disabled=true;
+ try{const r=await fetch(ENDPOINT,{method:'POST',body:JSON.stringify({id,email:$('em').value.trim(),hp:$('hp').value})});if((await r.text())!=='ok')throw 0;$('mail').hidden=true;$('mok').hidden=false}catch(x){$('merr').hidden=false}$('join').disabled=false};
 const v=P.get('v');if(N[v]||v==='all')choose(v);
 </script></body></html>
