@@ -29,12 +29,12 @@ footer{margin-top:44px;padding-top:20px;border-top:1px solid #f2e3bd44;font-size
 <p id="mok" role="status" hidden>Thank you! We will email you when a full book is ready.</p>
 <button class="link" id="again">Change my vote</button></section>
 <p id="err" role="alert" hidden>Sorry, your vote could not be sent. Please try again later.</p>
-<footer>JMSA — Japan Manga &amp; Story Arts<br>We record only your choice, the time, where you tapped (PDF, email or website), and a random number that prevents double counting. Your email address is saved only if you send it to us.</footer>
+<footer>JMSA — Japan Manga &amp; Story Arts<br>We record only your choice, the time, where you tapped (PDF, email, YouTube or website), and a random number that prevents double counting. Your email address is saved only if you send it to us.</footer>
 </main><script>
 // 集計用のURL（Google Apps Script）。空のままだと票は記録されない
 const ENDPOINT='https://script.google.com/macros/s/AKfycbz22oPCfeJtUMlpBrAzECaWifJ-TAjggHJi8Fmrtu7hKaPviTWc9i95Ir2JQJLib7Ph4w/exec';
 const N={kano:'The Gentle Way',hokusai:'Hokusai',musashi:'Musashi'},$=i=>document.getElementById(i),P=new URLSearchParams(location.search);
-let mem={},vote='';const src=['pdf','mail'].includes(P.get('s'))?P.get('s'):'web';
+let mem={},vote='';const src=['pdf','mail','yt'].includes(P.get('s'))?P.get('s'):'web';if(src!=='web')document.querySelectorAll('a[href]').forEach(a=>{const h=a.getAttribute('href');if(h.startsWith('read/'))a.setAttribute('href',h+(h.includes('?')?'&':'?')+'s='+src)});
 const store=(k,v)=>{try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){if(v===undefined)return mem[k];mem[k]=v}};
 let id=store('moj_id');if(!id){id=Array.from(crypto.getRandomValues(new Uint8Array(8)),b=>b.toString(16).padStart(2,'0')).join('');store('moj_id',id)}
 async function send(v,first){$('err').hidden=true;if(!ENDPOINT){$('err').textContent='Test version: votes are not recorded yet.';$('err').hidden=false;return}
