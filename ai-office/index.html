@@ -62,7 +62,20 @@ h2{font-size:clamp(26px,3.4vw,40px);line-height:1.35;font-weight:900}
 .talk.l::before{left:-.35em}.talk.r::before{right:-.35em}
 .stop{position:absolute;right:16px;top:16px;z-index:1;min-height:44px;padding:0 16px;border-radius:12px;background:#22303dd9;color:#fff;font-size:14px;font-weight:700}
 .stop:hover{background:#22303d}
-@media(max-width:700px){.cam{animation:none}}
+.pan{display:none}
+@media(max-width:700px){
+ .cam{animation:none}
+ .pan{position:absolute;z-index:1;left:50%;top:14px;transform:translateX(-50%);display:flex;align-items:center;gap:4px;padding:3px;border-radius:30px;background:#22303de0;color:#fff;font-size:14px;font-weight:700;white-space:nowrap}
+ .pan button{width:48px;height:48px;border-radius:50%;background:#fff;color:#22303d;font-size:24px;line-height:1;text-align:center;transition:opacity .2s}
+ .pan span{padding:0 8px}
+ .pan button:disabled{opacity:.3}
+ #goL:not(:disabled){animation:nl 1.6s ease-in-out infinite}
+ #goR:not(:disabled){animation:nr 1.6s ease-in-out infinite}
+ @keyframes nl{50%{transform:translateX(-5px)}}
+ @keyframes nr{50%{transform:translateX(5px)}}
+ .ctrl{background:var(--wall);text-align:center;padding:14px 16px 0}
+ .stop{position:static;background:#ffffff26}
+}
 
 /* 部署の一覧 */
 .list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 48px}
@@ -151,8 +164,9 @@ dialog::backdrop{background:#16263699}
   </div><div class="card" id="card" aria-hidden="true"></div><div class="talk" id="talk" aria-hidden="true"></div></div>
 
 </header>
-<button id="stop" class="stop" aria-pressed="false">動きを止める</button>
-<p class="hint"><span class="nb">絵は横に動かせます。</span><span class="nb">看板を押すと部署の中が見られます。</span></p>
+<div class="pan" id="pan"><button id="goL" aria-label="左の部署を見る">←</button><span>左右に動かせます</span><button id="goR" aria-label="右の部署を見る">→</button></div>
+<div class="ctrl"><button id="stop" class="stop" aria-pressed="false">動きを止める</button></div>
+<p class="hint"><span class="nb">看板を押すと部署の中が見られます。</span></p>
 
 <main>
 <section class="band lead"><div class="in">
@@ -439,6 +453,12 @@ const enter=(b,go)=>{
  $("cam").style.transform=`translate(${tx}px,${ty}px) scale(${k})`;
  setTimeout(()=>{going=false;go()},620);
 };
+
+// スマホ：左右の矢印で絵を動かす
+const vw=$("view"),slide=d=>vw.scrollTo({left:vw.scrollLeft+d*(vw.scrollWidth-vw.clientWidth)/2,behavior:calm.matches?"auto":"smooth"});
+$("goL").onclick=()=>slide(-1);$("goR").onclick=()=>slide(1);
+const ends=()=>{$("goL").disabled=vw.scrollLeft<4;$("goR").disabled=vw.scrollLeft>vw.scrollWidth-vw.clientWidth-4};
+vw.addEventListener("scroll",ends,{passive:true});
 
 $("view").scrollLeft=($("stage").offsetWidth-$("view").clientWidth)/2;
 }
