@@ -1,0 +1,69 @@
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--ink:#2a2420;--accent:#2e405e;--soft:#f3ecdd;--paper:#fff}
+body{font-family:"Hiragino Kaku Gothic ProN","Yu Gothic",Meiryo,sans-serif;color:var(--ink);background:var(--paper);line-height:1.85;font-size:16px;word-break:auto-phrase}
+h1,h2,.core .big{font-family:"Hiragino Mincho ProN","Yu Mincho",serif}
+img{max-width:100%;display:block}
+a{color:var(--accent)}
+.band{background:var(--ink);color:#fff;text-align:center;font-size:13px;padding:8px 12px;line-height:1.5}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+.hero{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:36px;align-items:center;padding:48px 0 56px}
+.shop{font-weight:700;letter-spacing:.08em;color:var(--accent);font-size:15px}
+.shop span{display:block;font-size:14px;letter-spacing:0;color:var(--ink);font-weight:400;margin-top:4px}
+h1{font-size:clamp(30px,3.4vw,46px);line-height:1.4;margin:14px 0 18px;font-weight:800}
+.lead{font-size:17px;margin-bottom:22px}
+.trust{font-weight:700;margin:20px 0 0}
+.btns{display:flex;gap:12px;flex-wrap:wrap;margin-top:22px}
+.btn{display:inline-block;background:var(--accent);color:#fff;text-decoration:none;font-weight:700;padding:14px 22px;min-height:52px}
+.btn.sub{background:#fff;color:var(--accent);border:2px solid var(--accent)}
+.btn:hover{opacity:.85}
+figure{position:relative}
+.two figure img,.hero figure img{width:100%;aspect-ratio:4/3;object-fit:cover}
+figcaption{font-size:12px;color:#555;margin-top:6px}
+.hero figcaption{position:absolute;left:0;bottom:0;background:rgba(255,255,255,.88);padding:2px 8px;margin:0}
+section{padding:56px 0}
+h2{font-size:clamp(26px,3vw,38px);line-height:1.45;margin-bottom:20px;font-weight:800}
+.core{background:var(--ink);color:#fff;position:relative;padding:0;overflow:hidden}
+.core>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:left center}
+.core::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(20,18,15,.25),rgba(20,18,15,.82) 62%)}
+.core .wrap{position:relative;z-index:1;padding-top:72px;padding-bottom:72px}
+.core .txt{max-width:30em;margin-left:auto}
+.core .big{font-size:clamp(32px,4.4vw,56px);font-weight:800;line-height:1.4;margin-bottom:22px}
+.core p{margin-bottom:16px}
+.cap{position:absolute;left:10px;bottom:8px;z-index:2;background:rgba(20,18,15,.75);color:#fff;font-size:12px;padding:3px 8px;line-height:1.4}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:36px;align-items:start}
+.two.rev>.txt{order:2}
+p{margin-bottom:16px}
+ul{margin:0 0 16px 1.2em}
+.soft{background:var(--soft)}
+.nowrap{white-space:nowrap;display:inline-block}
+.note{font-size:14px}
+.faq h3{font-size:18px;margin:22px 0 4px}
+.faq .ans{font-weight:700}
+.price{border-top:2px solid var(--ink);margin:18px 0 12px}
+.price>div{display:flex;justify-content:space-between;align-items:baseline;gap:12px;border-bottom:1px solid #ddd0b6;padding:11px 0}
+.price dt{font-weight:700}
+.price dd{margin:0;font-weight:800;font-size:20px;white-space:nowrap}
+.visit{margin:0 0 18px;border-top:2px solid var(--ink)}
+.visit>div{display:grid;grid-template-columns:6em minmax(0,1fr);gap:12px;border-bottom:1px solid #ddd0b6;padding:11px 0}
+.visit dt{font-weight:700}
+.visit dd{overflow-wrap:anywhere;min-width:0}
+.map{width:100%;aspect-ratio:4/3;border:0;background:var(--soft)}
+footer{background:var(--ink);color:#fff;padding:36px 0 90px}
+.fixed{display:none}
+@media(max-width:960px){.hero,.two{grid-template-columns:minmax(0,1fr)}.two.rev>.txt{order:0}h1{font-size:40px}
+.core>img{position:static;height:300px}.core::after{display:none}.core .wrap{padding-top:36px;padding-bottom:44px}.core .txt{margin-left:0}.cap{top:262px;bottom:auto}}
+@media(max-width:640px){
+ body{font-size:15px}.wrap{padding:0 16px}
+ .hero{display:flex;flex-direction:column;align-items:stretch;padding:0 0 36px;gap:18px}
+ .hero figure{order:0;margin:0 -16px;width:calc(100% + 32px)}
+ .hero-text{order:1}
+ h1{font-size:min(29px,7.4vw)}
+ .hero .btns{display:none}
+ section{padding:40px 0}
+ .core .wrap{padding:32px 16px 44px}
+ .core .big{font-size:min(32px,8.4vw)}
+ .fixed{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:10}
+ .fixed a{flex:1;text-align:center;background:var(--accent);color:#fff;text-decoration:none;font-weight:700;padding:14px 4px;font-size:min(15px,3.9vw)}
+ .fixed a.sub{background:#fff;color:var(--accent);border-top:2px solid var(--accent)}
+ .two .btns .btn{flex:1 1 100%;text-align:center}
+}

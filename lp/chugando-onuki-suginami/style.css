@@ -1,0 +1,77 @@
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--ink:#1e3a56;--pale:#dbe7f0;--paper:#f7f2e7}
+body{font-family:"Hiragino Kaku Gothic ProN","Yu Gothic",Meiryo,sans-serif;color:var(--ink);background:var(--paper);line-height:1.85;font-size:16px;word-break:auto-phrase}
+img{max-width:100%;display:block}
+a{color:var(--ink)}
+.band{background:var(--ink);color:#fff;text-align:center;font-size:13px;padding:8px 12px;line-height:1.5}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+.narrow{max-width:760px}
+header{background:var(--pale)}
+.hero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:40px;align-items:center;padding:52px 20px 60px}
+.shop{font-weight:700;letter-spacing:.08em;font-size:16px}
+.shop span{display:block;font-size:14px;letter-spacing:0;font-weight:400;margin-top:4px}
+h1,h2,.big{font-family:"Hiragino Mincho ProN","Yu Mincho","MS PMincho",serif}
+h1{font-size:clamp(32px,4.2vw,52px);line-height:1.4;margin:18px 0;font-weight:700}
+.lead{font-size:17px;margin-bottom:24px}
+.trust{font-weight:700;margin-top:22px;border-top:2px solid var(--ink);padding-top:14px}
+.btns{display:flex;gap:12px;flex-wrap:wrap}
+.btn{display:inline-block;background:var(--ink);color:#fff;text-decoration:none;font-weight:700;padding:14px 24px;min-height:52px}
+.btn.sub{background:transparent;color:var(--ink);border:2px solid var(--ink)}
+.btn:hover{opacity:.85}
+figure{position:relative}
+figcaption{font-size:12px;margin-top:6px}
+.hero figure img{width:100%;aspect-ratio:3/4;object-fit:cover}
+.hero figcaption{position:absolute;left:0;bottom:0;background:rgba(247,242,231,.9);padding:2px 10px;margin:0}
+section{padding:60px 0}
+h2{font-size:clamp(26px,3.2vw,38px);line-height:1.45;margin-bottom:24px;font-weight:700}
+h3{font-size:19px;line-height:1.55;margin-bottom:8px}
+p{margin-bottom:16px}
+.worries{display:grid;grid-template-columns:repeat(3,1fr);gap:32px}
+.worries>div{border-top:4px solid var(--ink);padding-top:16px}
+.core{background:var(--ink);color:var(--paper)}
+.core-grid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:44px;align-items:center}
+.core .big{font-size:clamp(28px,3.6vw,44px);line-height:1.55;margin-bottom:24px;font-weight:700}
+.core figure img{width:100%;aspect-ratio:4/3;object-fit:cover}
+.core figcaption{color:var(--pale)}
+.works{border-top:2px solid var(--ink);margin-bottom:20px}
+.works>div{display:grid;grid-template-columns:12em 1fr;gap:16px;border-bottom:1px solid var(--pale);padding:16px 0}
+.works dt{font-weight:700;font-size:18px}
+.note{font-size:14px}
+.soft{background:var(--pale)}
+.lead2{max-width:40em}
+.rooms{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:28px}
+.rooms img{width:100%;aspect-ratio:4/3;object-fit:cover}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:start}
+.two figure img{width:100%;aspect-ratio:4/3;object-fit:cover}
+.faq h3{margin-top:24px}
+.visit{margin-bottom:22px;border-top:2px solid var(--ink)}
+.visit>div{display:grid;grid-template-columns:6em 1fr;gap:12px;border-bottom:1px solid var(--pale);padding:12px 0}
+.visit dt{font-weight:700}
+.visit dd{overflow-wrap:anywhere;min-width:0}
+.nowrap{white-space:nowrap}
+.map{width:100%;aspect-ratio:4/3;border:0;background:var(--pale)}
+footer{background:var(--ink);color:var(--paper);padding:40px 0 96px}
+.fixed{display:none}
+@media(max-width:960px){
+ .hero,.core-grid,.two{grid-template-columns:minmax(0,1fr)}
+ .worries{grid-template-columns:1fr;gap:24px}
+ .rooms{grid-template-columns:1fr 1fr}
+ .hero figure img{aspect-ratio:4/3;object-position:center 25%}
+}
+@media(max-width:640px){
+ body{font-size:15px}
+ .wrap{padding:0 16px}
+   .hero{padding:30px 16px 40px;gap:22px}
+ h1{font-size:min(31px,8vw)}
+ section{padding:44px 0}
+ .hero .btns{display:none}
+ .rooms{grid-template-columns:1fr}
+ .works>div{grid-template-columns:1fr;gap:2px}
+ .btn{flex:1 1 100%;text-align:center}
+ .fixed{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:10}
+ .fixed a{flex:1;text-align:center;background:var(--ink);color:#fff;text-decoration:none;font-weight:700;padding:15px 4px;font-size:min(15px,3.9vw)}
+ .fixed a.sub{background:var(--paper);color:var(--ink);border-top:2px solid var(--ink)}
+}
+
+.line>div{border-bottom-color:#a9c0d3}
+.core .big{word-break:keep-all}
